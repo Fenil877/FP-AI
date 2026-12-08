@@ -92,6 +92,7 @@ import com.google.ai.edge.gallery.ui.common.ModelPageAppBar
 import com.google.ai.edge.gallery.ui.common.copyBitmapToClipboard
 import com.google.ai.edge.gallery.ui.common.saveBitmapToMediaStore
 import com.google.ai.edge.gallery.ui.common.shareBitmap
+import com.google.ai.edge.gallery.ui.home.SettingsDialog
 import com.google.ai.edge.gallery.ui.common.tts.rememberChatTtsController
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
 import kotlinx.coroutines.Dispatchers
@@ -140,6 +141,7 @@ fun ChatView(
   curSystemPrompt: String = "",
   onSystemPromptChanged: (String) -> Unit = {},
   sendMessageTrigger: SendMessageTrigger? = null,
+  initialMessage: String? = null,
   availableSkills: List<Skill> = emptyList(),
 ) {
   val uiState by viewModel.uiState.collectAsState()
@@ -166,6 +168,7 @@ fun ChatView(
 
   val scope = rememberCoroutineScope()
   var navigatingUp by remember { mutableStateOf(false) }
+  var showAppSettingsDialog by remember { mutableStateOf(false) }
 
   val handleNavigateUp = {
     navigatingUp = true
@@ -271,8 +274,13 @@ fun ChatView(
                 scope.launch { drawerState.close() }
               },
               onDismissed = { scope.launch { drawerState.close() } },
+              onSettingsClicked = {
+                scope.launch { drawerState.close() }
+                showAppSettingsDialog = true
+              },
             )
           }
+
         }
       },
       gesturesEnabled = drawerState.isOpen,
@@ -415,6 +423,7 @@ fun ChatView(
                       showAudioPicker = showAudioPicker,
                       showTextFilePicker = showTextFilePicker,
                       emptyStateComposable = emptyStateComposable,
+                      initialMessage = initialMessage,
                       onNewChatClicked = onNewChatClicked,
                       ttsController = ttsController,
                       availableSkills = availableSkills,
@@ -427,6 +436,15 @@ fun ChatView(
                       modelManagerViewModel = modelManagerViewModel,
                     )
                 }
+              }
+
+              if (showAppSettingsDialog) {
+                SettingsDialog(
+                  curThemeOverride = modelManagerViewModel.readThemeOverride(),
+                  curFirebaseAnalytics = modelManagerViewModel.readFirebaseAnalytics(),
+                  modelManagerViewModel = modelManagerViewModel,
+                  onDismissed = { showAppSettingsDialog = false },
+                )
               }
             }
 

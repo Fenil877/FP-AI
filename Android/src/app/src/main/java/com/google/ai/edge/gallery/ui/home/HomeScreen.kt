@@ -26,9 +26,10 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,10 +40,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -58,22 +62,37 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
+import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Article
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Error
-import androidx.compose.material.icons.rounded.Flag
-import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
@@ -88,17 +107,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Brush.Companion.linearGradient
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -106,23 +125,20 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.google.ai.edge.gallery.GalleryTopAppBar
 import com.google.ai.edge.gallery.R
-import com.google.ai.edge.gallery.data.AppBarAction
-import com.google.ai.edge.gallery.data.AppBarActionType
+import com.google.ai.edge.gallery.data.BuiltInTaskId
 import com.google.ai.edge.gallery.data.Category
 import com.google.ai.edge.gallery.data.CategoryInfo
+import com.google.ai.edge.gallery.data.Model
+import com.google.ai.edge.gallery.data.ModelDownloadStatusType
 import com.google.ai.edge.gallery.data.Task
-import com.google.ai.edge.gallery.ui.common.RevealingText
 import com.google.ai.edge.gallery.ui.common.TaskIcon
-import com.google.ai.edge.gallery.ui.common.buildTrackableUrlAnnotatedString
 import com.google.ai.edge.gallery.ui.common.rememberDelayedAnimationProgress
 import com.google.ai.edge.gallery.ui.common.tos.AppTosDialog
 import com.google.ai.edge.gallery.ui.common.tos.TosViewModel
@@ -145,11 +161,6 @@ private const val TASK_CARD_ANIMATION_DURATION = 600
 private const val CONTENT_COMPOSABLES_ANIMATION_DURATION = 1200
 private const val CONTENT_COMPOSABLES_OFFSET_Y = 16
 
-/** Navigation destination data */
-private object HomeScreenDestination {
-  @StringRes val titleRes = R.string.app_name
-}
-
 private val PREDEFINED_CATEGORY_ORDER = listOf(Category.LLM.id, Category.EXPERIMENTAL.id)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -162,6 +173,9 @@ fun HomeScreen(
   onNotificationsClicked: () -> Unit,
   enableAnimation: Boolean,
   modifier: Modifier = Modifier,
+  openChatAtStartup: Boolean = false,
+  onOpenChatAtStartup: (Task) -> Unit = navigateToTaskScreen,
+  onSubmitPrompt: (Task, Model, String) -> Unit = { task, _, _ -> navigateToTaskScreen(task) },
 ) {
   val uiState by modelManagerViewModel.uiState.collectAsState()
   var showSettingsDialog by remember { mutableStateOf(false) }
@@ -171,6 +185,38 @@ fun HomeScreen(
   val isDevBuild = context.packageName.endsWith(".dev")
 
   val tasks = uiState.tasks
+  val startupChatTask =
+    remember(tasks) {
+      tasks.firstOrNull { it.id == BuiltInTaskId.LLM_CHAT && it.models.isNotEmpty() }
+    }
+  val chatModels = startupChatTask?.models.orEmpty()
+  val selectedChatModel =
+    chatModels.firstOrNull { it.name == uiState.selectedModel.name }
+      ?: chatModels.firstOrNull {
+        uiState.modelDownloadStatus[it.name]?.status == ModelDownloadStatusType.SUCCEEDED
+      }
+      ?: chatModels.firstOrNull()
+  var prompt by remember { mutableStateOf("") }
+  val keyboardController = LocalSoftwareKeyboardController.current
+  var didOpenStartupChat by remember { mutableStateOf(false) }
+
+  LaunchedEffect(
+    openChatAtStartup,
+    showTosDialog,
+    uiState.loadingModelAllowlist,
+    startupChatTask,
+  ) {
+    if (
+      openChatAtStartup &&
+        !showTosDialog &&
+        !uiState.loadingModelAllowlist &&
+        startupChatTask != null &&
+        !didOpenStartupChat
+    ) {
+      didOpenStartupChat = true
+      onOpenChatAtStartup(startupChatTask)
+    }
+  }
 
   val categoryMap: Map<String, CategoryInfo> =
     remember(tasks) { tasks.associateBy { it.category.id }.mapValues { it.value.category } }
@@ -206,7 +252,14 @@ fun HomeScreen(
     }
 
   // Show home screen content when TOS has been accepted.
-  if (!showTosDialog) {
+  val openingChatAtStartup =
+    openChatAtStartup &&
+      !showTosDialog &&
+      !uiState.loadingModelAllowlist &&
+      startupChatTask != null &&
+      !didOpenStartupChat
+
+  if (!showTosDialog && !openingChatAtStartup) {
     // The code below manages the display of the model allowlist loading indicator with a debounced
     // delay. It ensures that a progress indicator is only shown if the loading operation
     // (represented by `uiState.loadingModelAllowlist`) takes longer than 200 milliseconds.
@@ -331,7 +384,7 @@ fun HomeScreen(
         gesturesEnabled = drawerState.isOpen,
       ) {
         Scaffold(
-          containerColor = MaterialTheme.colorScheme.background,
+          containerColor = Color.Black,
           topBar = {
             // Top bar animation:
             //
@@ -351,125 +404,58 @@ fun HomeScreen(
                   translationY = ((-16).dp * (1 - progress)).toPx()
                 }
             ) {
-              GalleryTopAppBar(
-                title = stringResource(HomeScreenDestination.titleRes),
-                leftAction =
-                  AppBarAction(
-                    actionType = AppBarActionType.MENU,
-                    actionFn = {
-                      scope.launch { drawerState.apply { if (isClosed) open() else close() } }
-                    },
-                  ),
+              FpAiTopBar(
+                onMenuClick = {
+                  scope.launch { drawerState.apply { if (isClosed) open() else close() } }
+                },
+                onModelsClick = onModelsClicked,
               )
             }
           },
-        ) { innerPadding ->
-          // Outer box for coloring the background edge to edge.
-          Box(
-            contentAlignment = Alignment.TopCenter,
-            modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
-          ) {
-            // Inner box to hold content.
-            Box(
-              contentAlignment = Alignment.TopCenter,
-              modifier =
-                Modifier.fillMaxSize()
-                  .padding(top = innerPadding.calculateTopPadding())
-                  .verticalScroll(rememberScrollState()),
-            ) {
-              // Background star at top.
-              val progress =
-                if (!enableAnimation) {
-                  1f
-                } else {
-                  rememberDelayedAnimationProgress(
-                    initialDelay = ANIMATION_INIT_DELAY,
-                    animationDurationMs = 2000,
-                    animationLabel = "bg star",
-                  )
+          bottomBar = {
+            FpPromptComposer(
+              value = prompt,
+              onValueChange = { prompt = it },
+              onAttachClick = {
+                startupChatTask?.let { task ->
+                  selectedChatModel?.let(modelManagerViewModel::selectModel)
+                  navigateToTaskScreen(task)
                 }
-              val configuration = LocalConfiguration.current
-              val screenWidth = configuration.screenWidthDp.dp
-              val targetWidth = screenWidth * 1.5f
-              Image(
-                painter = painterResource(id = R.drawable.bg_star),
-                contentDescription = null,
-                modifier =
-                  Modifier.requiredWidth(targetWidth)
-                    .blur(radius = 35.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded)
-                    .offset(x = screenWidth * 0.25f, y = -screenWidth * 0.1f)
-                    .graphicsLayer {
-                      rotationZ = (1f - progress) * 40f
-                      scaleX = 0.4f + 0.6f * progress
-                      scaleY = 0.4f + 0.6f * progress
-                      alpha = progress * 2f
-                    },
-                contentScale = ContentScale.Crop,
-                colorFilter = ColorFilter.tint(MaterialTheme.customColors.bgStarColor),
-              )
-
-              Column(modifier = Modifier.fillMaxWidth()) {
-                var selectedCategoryIndex by remember { mutableIntStateOf(0) }
-
-                // App title and intro text.
-                Column(
-                  modifier =
-                    Modifier.padding(horizontal = 24.dp)
-                      .padding(top = 24.dp, bottom = 16.dp)
-                      .semantics(mergeDescendants = true) {},
-                  verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                  AppTitle(enableAnimation = enableAnimation)
-                  IntroText(enableAnimation = enableAnimation)
+              },
+              onVoiceClick = {
+                startupChatTask?.let { task ->
+                  selectedChatModel?.let(modelManagerViewModel::selectModel)
+                  navigateToTaskScreen(task)
                 }
-
-                // Tab header for categories.
-                //
-                // synchronizes the `pagerState` and the `selectedCategoryIndex` to ensure that
-                //  both the tab header and the task list always show the correct category and page.
-                val pagerState = rememberPagerState(pageCount = { sortedCategories.size })
-                LaunchedEffect(pagerState.settledPage) {
-                  selectedCategoryIndex = pagerState.settledPage
+              },
+              onSendClick = {
+                val task = startupChatTask
+                val model = selectedChatModel
+                val message = prompt.trim()
+                if (task != null && model != null && message.isNotEmpty()) {
+                  modelManagerViewModel.selectModel(model)
+                  modelManagerViewModel.addTextInputHistory(message)
+                  keyboardController?.hide()
+                  prompt = ""
+                  onSubmitPrompt(task, model, message)
                 }
-                if (sortedCategories.size > 1) {
-                  CategoryTabHeader(
-                    sortedCategories = sortedCategories,
-                    selectedIndex = selectedCategoryIndex,
-                    enableAnimation = enableAnimation,
-                    onCategorySelected = { index ->
-                      selectedCategoryIndex = index
-                      scope.launch { pagerState.animateScrollToPage(page = index) }
-                    },
-                  )
-                }
-
-                // Task list in a horizontal pager. Each page shows the list of tasks for the
-                // category.
-                TaskList(
-                  pagerState = pagerState,
-                  sortedCategories = sortedCategories,
-                  tasksByCategories = uiState.tasksByCategory,
-                  enableAnimation = enableAnimation,
-                  navigateToTaskScreen = navigateToTaskScreen,
-                )
-
-                Spacer(modifier = Modifier.height(innerPadding.calculateBottomPadding() + 10.dp))
-              }
-            }
-
-            // Gradient overlay at the bottom.
-            Box(
-              modifier =
-                Modifier.fillMaxWidth()
-                  .height(innerPadding.calculateBottomPadding())
-                  .background(
-                    Brush.verticalGradient(
-                      colors = listOf(Color.Transparent, MaterialTheme.colorScheme.surfaceContainer)
-                    )
-                  )
-                  .align(Alignment.BottomCenter)
+              },
             )
-          }
+          },
+        ) { innerPadding ->
+          HomeScreenBody(
+            innerPadding = innerPadding,
+            chatModels = chatModels,
+            selectedChatModel = selectedChatModel,
+            modelManagerViewModel = modelManagerViewModel,
+            onModelsClicked = onModelsClicked,
+            startupChatTask = startupChatTask,
+            tasks = tasks,
+            sortedCategories = sortedCategories,
+            tasksByCategory = uiState.tasksByCategory,
+            enableAnimation = enableAnimation,
+            navigateToTaskScreen = navigateToTaskScreen,
+          )
         }
       }
     }
@@ -522,75 +508,470 @@ fun HomeScreen(
 }
 
 @Composable
-private fun AppTitle(enableAnimation: Boolean) {
-  val text1 = "Google"
-  val text2 = "AI Edge Gallery"
-  val annotatedText = buildAnnotatedString {
-    withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onSurface)) { append(text1) }
-    append(" ")
-    withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) { append(text2) }
-  }
+private fun HomeScreenBody(
+  innerPadding: PaddingValues,
+  chatModels: List<Model>,
+  selectedChatModel: Model?,
+  modelManagerViewModel: ModelManagerViewModel,
+  onModelsClicked: () -> Unit,
+  startupChatTask: Task?,
+  tasks: List<Task>,
+  sortedCategories: List<CategoryInfo>,
+  tasksByCategory: Map<String, List<Task>>,
+  enableAnimation: Boolean,
+  navigateToTaskScreen: (Task) -> Unit,
+) {
+  val scope = rememberCoroutineScope()
+  Box(
+    contentAlignment = Alignment.TopCenter,
+    modifier = Modifier.fillMaxSize().background(Color.Black),
+  ) {
+    FpLightingBackdrop(modifier = Modifier.matchParentSize())
+    Box(
+      contentAlignment = Alignment.TopCenter,
+      modifier =
+        Modifier.fillMaxSize()
+          .padding(top = innerPadding.calculateTopPadding())
+          .verticalScroll(rememberScrollState()),
+    ) {
+      Column(modifier = Modifier.fillMaxWidth()) {
+        var selectedCategoryIndex by remember { mutableIntStateOf(0) }
 
-  RevealingText(
-    text = "",
-    annotatedText = annotatedText,
-    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium),
-    animationDelay = 0,
-    animationDurationMs =
-      if (enableAnimation) {
-        (TITLE_FIRST_LINE_ANIMATION_DURATION + TITLE_SECOND_LINE_ANIMATION_DURATION)
-      } else {
-        0
-      },
-    extraTextPadding = 0.dp,
-  )
+        ModelPicker(
+          models = chatModels,
+          selectedModel = selectedChatModel,
+          onModelSelected = modelManagerViewModel::selectModel,
+          modifier = Modifier.padding(top = 8.dp),
+        )
+
+        FpAiHero(
+          developerName = stringResource(R.string.app_developer),
+          modifier = Modifier.padding(top = 20.dp),
+        )
+
+        QuickActionRow(
+          onAction = { action ->
+            if (action == QuickAction.MORE) {
+              onModelsClicked()
+            } else {
+              val matchedTask = findQuickActionTask(action, tasks)
+              (matchedTask ?: startupChatTask)?.let(navigateToTaskScreen)
+            }
+          },
+          modifier = Modifier.padding(top = 24.dp, bottom = 28.dp),
+        )
+
+        val pagerState = rememberPagerState(pageCount = { sortedCategories.size })
+        LaunchedEffect(pagerState.settledPage) {
+          selectedCategoryIndex = pagerState.settledPage
+        }
+        if (sortedCategories.size > 1) {
+          Text(
+            text = stringResource(R.string.home_explore_features),
+            modifier = Modifier.padding(start = 24.dp, bottom = 12.dp),
+            style = MaterialTheme.typography.titleMedium,
+            color = Color.White,
+          )
+          CategoryTabHeader(
+            sortedCategories = sortedCategories,
+            selectedIndex = selectedCategoryIndex,
+            enableAnimation = enableAnimation,
+            onCategorySelected = { index ->
+              selectedCategoryIndex = index
+              scope.launch { pagerState.animateScrollToPage(page = index) }
+            },
+          )
+        }
+
+        TaskList(
+          pagerState = pagerState,
+          sortedCategories = sortedCategories,
+          tasksByCategories = tasksByCategory,
+          enableAnimation = enableAnimation,
+          navigateToTaskScreen = navigateToTaskScreen,
+        )
+
+        Spacer(modifier = Modifier.height(innerPadding.calculateBottomPadding() + 16.dp))
+      }
+    }
+  }
 }
 
 @Composable
-private fun IntroText(enableAnimation: Boolean) {
-  val litertUrl = "https://huggingface.co/litert-community"
-
-  // Intro text animation:
-  //
-  // fade in + slide up.
-  val progress =
-    if (!enableAnimation) {
-      1f
-    } else {
-      rememberDelayedAnimationProgress(
-        initialDelay = TITLE_SECOND_LINE_ANIMATION_START,
-        animationDurationMs = CONTENT_COMPOSABLES_ANIMATION_DURATION,
-        animationLabel = "intro text animation",
+private fun FpAiTopBar(onMenuClick: () -> Unit, onModelsClick: () -> Unit) {
+  val browseModelsLabel = stringResource(R.string.drawer_models_label)
+  Row(
+    modifier =
+      Modifier.fillMaxWidth()
+        .statusBarsPadding()
+        .height(68.dp)
+        .background(Color.Black)
+        .padding(horizontal = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceBetween,
+  ) {
+    IconButton(onClick = onMenuClick, modifier = Modifier.size(48.dp)) {
+      Icon(
+        imageVector = Icons.Rounded.Menu,
+        contentDescription = stringResource(R.string.cd_menu),
+        tint = Color.White,
       )
     }
-
-  val introText = buildAnnotatedString {
-    val gemma4Url = "https://ai.google.dev/gemma"
-    append("${stringResource(R.string.gemma4_intro_part_1)} ")
-    append(
-      buildTrackableUrlAnnotatedString(
-        url = litertUrl,
-        linkText = stringResource(R.string.litert_community_label),
+    Row(
+      modifier = Modifier.weight(1f),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.Center,
+    ) {
+      Image(
+        painter = painterResource(R.drawable.logo),
+        contentDescription = null,
+        modifier = Modifier.size(44.dp),
       )
-    )
-    append("${stringResource(R.string.gemma4_intro_part_2)} ")
-    append(
-      buildTrackableUrlAnnotatedString(
-        url = gemma4Url,
-        linkText = stringResource(R.string.gemma4_label),
+      Text(
+        text = stringResource(R.string.app_name),
+        color = Color.White,
+        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium),
       )
-    )
-    append(".")
+    }
+    IconButton(
+      onClick = onModelsClick,
+      modifier = Modifier.size(48.dp).semantics { contentDescription = browseModelsLabel },
+    ) {
+      Icon(
+        imageVector = Icons.Rounded.WorkspacePremium,
+        contentDescription = null,
+        tint = Color(0xFF28C7FF),
+      )
+    }
   }
-  Text(
-    introText,
-    style = MaterialTheme.typography.bodyMedium,
+}
+
+@Composable
+private fun ModelPicker(
+  models: List<Model>,
+  selectedModel: Model?,
+  onModelSelected: (Model) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  var expanded by remember { mutableStateOf(false) }
+  Box(modifier = modifier, contentAlignment = Alignment.TopCenter) {
+    Row(
+      modifier =
+        Modifier.clip(RoundedCornerShape(32.dp))
+          .background(Color(0xE6050B14))
+          .border(
+            width = 1.5.dp,
+            brush = Brush.horizontalGradient(listOf(Color(0xFF0877E8), Color(0xFF23D7FF))),
+            shape = RoundedCornerShape(32.dp),
+          )
+          .clickable { expanded = true }
+          .padding(horizontal = 18.dp, vertical = 11.dp)
+          .semantics(mergeDescendants = true) { role = Role.Button },
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+      Icon(
+        imageVector = Icons.Rounded.Inventory2,
+        contentDescription = null,
+        tint = Color(0xFF24C8FF),
+        modifier = Modifier.size(23.dp),
+      )
+      Text(
+        text = selectedModel?.let(::fpModelDisplayName) ?: stringResource(R.string.home_choose_model),
+        color = Color.White,
+        style = MaterialTheme.typography.titleMedium,
+        maxLines = 1,
+      )
+      Icon(
+        imageVector = Icons.Rounded.KeyboardArrowDown,
+        contentDescription = null,
+        tint = Color(0xFF9CEBFF),
+        modifier = Modifier.size(24.dp),
+      )
+    }
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false },
+      modifier = Modifier.heightIn(max = 360.dp).background(Color(0xFF08111E)),
+    ) {
+      models.forEach { model ->
+        DropdownMenuItem(
+          text = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text(fpModelDisplayName(model), color = Color.White)
+              if (model.downloadInfo.sizeInBytes > 0) {
+                Text(
+                  text =
+                    if (model.downloadInfo.sizeInBytes >= 1_000_000_000L) {
+                      "${model.downloadInfo.sizeInBytes / 1_000_000_000L} GB"
+                    } else {
+                      "${model.downloadInfo.sizeInBytes / 1_000_000L} MB"
+                    },
+                  color = Color(0xFF91A9C3),
+                  style = MaterialTheme.typography.labelSmall,
+                )
+              }
+            }
+          },
+          onClick = {
+            onModelSelected(model)
+            expanded = false
+          },
+        )
+      }
+    }
+  }
+}
+
+private fun fpModelDisplayName(model: Model): String =
+  model.displayName.ifBlank { model.name }
+
+@Composable
+private fun FpAiHero(developerName: String, modifier: Modifier = Modifier) {
+  Column(
+    modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    Image(
+      painter = painterResource(R.drawable.logo),
+      contentDescription = stringResource(R.string.app_name),
+      modifier = Modifier.size(196.dp),
+    )
+    Text(
+      text = "FP AI",
+      color = Color.White,
+      style =
+        MaterialTheme.typography.displaySmall.copy(
+          fontSize = 48.sp,
+          fontStyle = FontStyle.Italic,
+          fontWeight = FontWeight.Light,
+          letterSpacing = 5.sp,
+        ),
+    )
+    Text(
+      text = developerName,
+      modifier = Modifier.padding(top = 8.dp),
+      color = Color(0xFF75D9FF),
+      style = MaterialTheme.typography.titleMedium.copy(letterSpacing = 1.2.sp),
+      textAlign = TextAlign.Center,
+    )
+    Box(
+      modifier =
+        Modifier.fillMaxWidth(0.82f)
+          .padding(top = 18.dp)
+          .height(1.dp)
+          .background(
+            Brush.horizontalGradient(
+              listOf(Color.Transparent, Color(0xFF0877E8), Color(0xFF43DFFF), Color(0xFF0877E8), Color.Transparent)
+            )
+          )
+    )
+  }
+}
+
+private enum class QuickAction {
+  CODING,
+  IMAGE,
+  WRITE,
+  GAME_DEV,
+  MORE,
+}
+
+@Composable
+private fun QuickActionRow(onAction: (QuickAction) -> Unit, modifier: Modifier = Modifier) {
+  val actions =
+    listOf(
+      QuickAction.CODING to (R.string.home_action_coding to Icons.Rounded.Code),
+      QuickAction.IMAGE to (R.string.home_action_image to Icons.Rounded.Image),
+      QuickAction.WRITE to (R.string.home_action_write to Icons.Rounded.Article),
+      QuickAction.GAME_DEV to (R.string.home_action_game_dev to Icons.Rounded.SportsEsports),
+      QuickAction.MORE to (R.string.home_action_more to Icons.Rounded.GridView),
+    )
+  Row(
+    modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+  ) {
+    actions.forEach { (action, labelAndIcon) ->
+      val (labelRes, icon) = labelAndIcon
+      Column(
+        modifier =
+          Modifier.weight(1f)
+            .height(78.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(Brush.verticalGradient(listOf(Color(0xFF07111F), Color(0xFF03070D))))
+            .border(1.dp, Color(0xFF17365D), RoundedCornerShape(22.dp))
+            .clickable { onAction(action) }
+            .padding(horizontal = 3.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween,
+      ) {
+        Icon(
+          imageVector = icon,
+          contentDescription = null,
+          tint = Color(0xFF16BFFF),
+          modifier = Modifier.size(27.dp),
+        )
+        Text(
+          text = stringResource(labelRes),
+          color = Color.White,
+          style = MaterialTheme.typography.labelMedium,
+          maxLines = 1,
+          autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp, stepSize = 1.sp),
+        )
+      }
+    }
+  }
+}
+
+private fun findQuickActionTask(action: QuickAction, tasks: List<Task>): Task? {
+  val terms =
+    when (action) {
+      QuickAction.CODING -> listOf("code", "coding")
+      QuickAction.IMAGE -> listOf("image", "photo")
+      QuickAction.WRITE -> listOf("writing", "write", "text")
+      QuickAction.GAME_DEV -> listOf("game")
+      QuickAction.MORE -> return null
+    }
+  return tasks.firstOrNull { task ->
+    val searchable = "${task.id} ${task.label} ${task.shortDescription}".lowercase()
+    terms.any(searchable::contains)
+  }
+}
+
+@Composable
+private fun FpPromptComposer(
+  value: String,
+  onValueChange: (String) -> Unit,
+  onAttachClick: () -> Unit,
+  onVoiceClick: () -> Unit,
+  onSendClick: () -> Unit,
+) {
+  Column(
     modifier =
-      Modifier.graphicsLayer {
-        alpha = progress
-        translationY = (CONTENT_COMPOSABLES_OFFSET_Y.dp * (1 - progress)).toPx()
+      Modifier.fillMaxWidth()
+        .background(Color.Black)
+        .navigationBarsPadding()
+        .imePadding()
+        .padding(horizontal = 16.dp, vertical = 10.dp)
+        .border(
+          width = 1.5.dp,
+          brush = Brush.horizontalGradient(listOf(Color(0xFF12A8FF), Color(0xFF31D8FF), Color(0xFF0877E8))),
+          shape = RoundedCornerShape(30.dp),
+        )
+        .background(Color(0xEE030911), RoundedCornerShape(30.dp))
+        .padding(horizontal = 18.dp, vertical = 12.dp),
+  ) {
+    TextField(
+      value = value,
+      onValueChange = onValueChange,
+      modifier = Modifier.fillMaxWidth(),
+      placeholder = {
+        Text(
+          stringResource(R.string.home_prompt_placeholder),
+          color = Color(0xFF8DA8C8),
+          style = MaterialTheme.typography.titleMedium,
+        )
       },
-  )
+      maxLines = 3,
+      textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
+      colors =
+        TextFieldDefaults.colors(
+          focusedContainerColor = Color.Transparent,
+          unfocusedContainerColor = Color.Transparent,
+          disabledContainerColor = Color.Transparent,
+          focusedIndicatorColor = Color.Transparent,
+          unfocusedIndicatorColor = Color.Transparent,
+          cursorColor = Color(0xFF31D8FF),
+        ),
+    )
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+      IconButton(
+        onClick = onAttachClick,
+        modifier = Modifier.size(46.dp).background(Color(0xFF07172B), CircleShape),
+      ) {
+        Icon(
+          imageVector = Icons.Rounded.Add,
+          contentDescription = stringResource(R.string.home_attach_action),
+          tint = Color.White,
+        )
+      }
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        IconButton(
+          onClick = onVoiceClick,
+          modifier = Modifier.size(46.dp).background(Color(0xFF07172B), CircleShape),
+        ) {
+          Icon(
+            imageVector = Icons.Rounded.Mic,
+            contentDescription = stringResource(R.string.home_voice_action),
+            tint = Color.White,
+          )
+        }
+        Spacer(modifier = Modifier.width(10.dp))
+        IconButton(
+          onClick = onSendClick,
+          enabled = value.isNotBlank(),
+          modifier =
+            Modifier.size(48.dp)
+              .background(
+                if (value.isNotBlank()) Color(0xFF078DFF) else Color(0xFF16263A),
+                CircleShape,
+              ),
+        ) {
+          Icon(
+            imageVector = Icons.AutoMirrored.Rounded.Send,
+            contentDescription = stringResource(R.string.cd_send_prompt_icon),
+            tint = Color.White,
+          )
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun FpLightingBackdrop(modifier: Modifier = Modifier) {
+  Canvas(modifier = modifier) {
+    val width = size.width
+    val height = size.height
+    drawRect(
+      brush =
+        Brush.radialGradient(
+          colors = listOf(Color(0x19006DFF), Color.Transparent),
+          center = Offset(width * 0.5f, height * 0.42f),
+          radius = width * 0.62f,
+        )
+    )
+
+    val curves =
+      listOf(
+        Path().apply {
+          moveTo(-width * 0.08f, height * 0.12f)
+          cubicTo(width * 0.02f, height * 0.22f, width * 0.02f, height * 0.31f, width * 0.25f, height * 0.39f)
+        },
+        Path().apply {
+          moveTo(width * 1.08f, height * 0.29f)
+          cubicTo(width * 0.98f, height * 0.38f, width * 0.94f, height * 0.44f, width * 0.76f, height * 0.52f)
+        },
+        Path().apply {
+          moveTo(-width * 0.08f, height * 0.69f)
+          cubicTo(width * 0.04f, height * 0.78f, width * 0.13f, height * 0.79f, width * 0.29f, height * 0.91f)
+        },
+        Path().apply {
+          moveTo(width * 1.08f, height * 0.68f)
+          cubicTo(width * 0.95f, height * 0.78f, width * 0.9f, height * 0.82f, width * 0.74f, height * 0.92f)
+        },
+      )
+    curves.forEachIndexed { index, path ->
+      val glow = if (index % 2 == 0) Color(0x40318DFF) else Color(0x4031BFFF)
+      drawPath(path, glow, style = Stroke(width = 20.dp.toPx(), cap = StrokeCap.Round))
+      drawPath(path, Color(0xB2088CFF), style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
+      drawPath(path, Color(0xCC45DFFF), style = Stroke(width = 1.dp.toPx(), cap = StrokeCap.Round))
+    }
+  }
 }
 
 @Composable
@@ -664,7 +1045,7 @@ private fun CategoryTabHeader(
           modifier = Modifier.padding(horizontal = 16.dp),
           style = MaterialTheme.typography.labelLarge,
           color =
-            if (selectedIndex == index) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+            if (selectedIndex == index) Color.White else Color(0xFF9FB5D0),
         )
       }
     }
@@ -819,7 +1200,7 @@ private fun TaskCard(
           contentDescription = cbTask
           role = Role.Button
         },
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    colors = CardDefaults.cardColors(containerColor = Color(0xE808101B)),
   ) {
     if (square) {
       Column(
@@ -830,21 +1211,21 @@ private fun TaskCard(
         Column() {
           Text(
             curModelCountLabel,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = Color(0xFF9FB5D0),
             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
           )
           // Reserve two lines for the label so all grid tiles share the same height, even when a
           // long label (e.g. "Instant Media Search") wraps.
           Text(
             task.label,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = Color.White,
             style = MaterialTheme.typography.titleMedium,
             minLines = 2,
             maxLines = 2,
           )
           Text(
             task.shortDescription,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = Color(0xFF9FB5D0),
             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 14.sp),
             minLines = 2,
             maxLines = 2,
@@ -871,7 +1252,7 @@ private fun TaskCard(
           ) {
             Text(
               task.label,
-              color = MaterialTheme.colorScheme.onSurface,
+              color = Color.White,
               style = MaterialTheme.typography.titleMedium,
             )
             if (task.newFeature) {
@@ -894,7 +1275,7 @@ private fun TaskCard(
           }
           Text(
             description,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = Color(0xFF9FB5D0),
             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 15.sp),
           )
         }

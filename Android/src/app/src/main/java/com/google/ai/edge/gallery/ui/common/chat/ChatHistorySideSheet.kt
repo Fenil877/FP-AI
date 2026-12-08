@@ -34,12 +34,14 @@ import androidx.compose.material.icons.rounded.AddComment
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,6 +66,7 @@ fun ChatHistorySideSheetContent(
   onHistoryItemsDeleteAll: () -> Unit,
   onNewChatClicked: () -> Unit,
   onDismissed: () -> Unit,
+  onSettingsClicked: () -> Unit = {},
 ) {
   var showConfirmDeleteDialog by remember { mutableStateOf(false) }
   var itemToDelete by remember { mutableStateOf<String?>(null) }
@@ -99,6 +102,15 @@ fun ChatHistorySideSheetContent(
         Spacer(modifier = Modifier.size(8.dp))
         Text(stringResource(R.string.new_chat))
       }
+    }
+
+    OutlinedButton(
+      onClick = onSettingsClicked,
+      modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+    ) {
+      Icon(Icons.Rounded.Settings, contentDescription = null, modifier = Modifier.size(18.dp))
+      Spacer(modifier = Modifier.size(8.dp))
+      Text(stringResource(R.string.drawer_settings_label))
     }
 
     // Subheading Row: Chat history and Clear all button

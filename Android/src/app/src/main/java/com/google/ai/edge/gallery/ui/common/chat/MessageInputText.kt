@@ -460,11 +460,12 @@ fun MessageInputText(
       pickedImages.isNotEmpty() || pickedAudioClips.isNotEmpty() || pickedTextFiles.isNotEmpty()
     ) {
       Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier =
+          Modifier.fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
       ) {
-        Spacer(modifier = Modifier.width(16.dp))
-
         for (image in pickedImages) {
           Box(contentAlignment = Alignment.TopEnd) {
             Image(
@@ -639,20 +640,27 @@ fun MessageInputText(
       AnimatedContent(targetState = inputMode) { curInputMode ->
         when (curInputMode) {
           // Input
-          InputMode.TEXT ->
+          InputMode.TEXT -> {
+            val composerShape = RoundedCornerShape(28.dp)
             Column(
               modifier =
-                Modifier.padding(horizontal = 12.dp)
+                Modifier.padding(horizontal = 16.dp)
                   .padding(vertical = 8.dp)
-                  .onGloballyPositioned { overlayState?.anchorCoordinates = it }
-                  .background(
-                    MaterialTheme.colorScheme.surfaceContainerLow,
-                    RoundedCornerShape(16.dp),
+                  .shadow(4.dp, composerShape)
+                  .clip(composerShape)
+                  .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                  .border(
+                    1.dp,
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                    composerShape,
                   )
+                  .onGloballyPositioned { overlayState?.anchorCoordinates = it }
             ) {
               // First row: text field for input.
               Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier =
+                  Modifier.fillMaxWidth()
+                    .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 // Text field.
@@ -763,7 +771,9 @@ fun MessageInputText(
                 }
               }
               Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).offset(y = (-8).dp),
+                modifier =
+                  Modifier.fillMaxWidth()
+                    .padding(start = 8.dp, end = 8.dp, bottom = 8.dp, top = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
               ) {
@@ -778,8 +788,10 @@ fun MessageInputText(
                     IconButton(
                       enabled = enableAddButton,
                       onClick = { showAddContentMenu = true },
+                      modifier = Modifier.size(40.dp),
                       colors =
                         IconButtonDefaults.iconButtonColors(
+                          containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                           contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                           disabledContentColor =
                             MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
@@ -1054,7 +1066,8 @@ fun MessageInputText(
                     OutlinedButton(
                       onClick = onSkillsClicked,
                       enabled = !inProgress && !isResettingSession && !modelInitializing,
-                      contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                      shape = RoundedCornerShape(50),
+                      contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                     ) {
                       val skillsLabel = stringResource(R.string.skills)
                       Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1084,7 +1097,8 @@ fun MessageInputText(
                     OutlinedButton(
                       onClick = onMcpClicked,
                       enabled = !inProgress && !isResettingSession && !modelInitializing,
-                      contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                      shape = RoundedCornerShape(50),
+                      contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                     ) {
                       val mcpLabel = stringResource(R.string.mcp)
                       Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1132,6 +1146,12 @@ fun MessageInputText(
                         !modelInitializing &&
                         !isContextLimitReached,
                     onClick = asrDictationActions.onStartDictation,
+                    modifier = Modifier.size(40.dp),
+                    colors =
+                      IconButtonDefaults.iconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                      ),
                   ) {
                     Icon(
                       Icons.Rounded.Mic,
@@ -1151,15 +1171,17 @@ fun MessageInputText(
                   if (!modelInitializing && !modelPreparing) {
                     IconButton(
                       onClick = onStopButtonClicked,
+                      modifier = Modifier.size(40.dp),
                       colors =
                         IconButtonDefaults.iconButtonColors(
-                          containerColor = MaterialTheme.colorScheme.secondaryContainer
+                          containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                          contentColor = MaterialTheme.colorScheme.primary,
                         ),
                     ) {
                       Icon(
                         Icons.Rounded.Stop,
                         contentDescription = stringResource(R.string.cd_stop_icon),
-                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
                       )
                     }
                   }
@@ -1167,6 +1189,8 @@ fun MessageInputText(
                 // Send button.
                 else {
                   SendButton(
+                    modifier = Modifier.size(40.dp),
+                    iconSize = 20.dp,
                     enabled =
                       !inProgress &&
                         !isResettingSession &&
@@ -1193,6 +1217,7 @@ fun MessageInputText(
                 }
               }
             }
+          }
 
           // Audio recorder.
           InputMode.AUDIO_RECORDER ->

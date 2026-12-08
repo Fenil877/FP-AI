@@ -152,6 +152,7 @@ abstract class BaseLlmChatTask(
       showImagePicker = true,
       showAudioPicker = true,
       showTextFilePicker = true,
+      initialMessage = myData.initialQuery,
       onSystemPromptChanged = { newPrompt ->
         val selectedModel = myData.modelManagerViewModel.uiState.value.selectedModel
         viewModel.applySystemPromptChange(

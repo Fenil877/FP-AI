@@ -167,6 +167,7 @@ fun ChatPanel(
   showAudioPicker: Boolean = false,
   showTextFilePicker: Boolean = false,
   emptyStateComposable: @Composable (Model) -> Unit = {},
+  initialMessage: String? = null,
   onNewChatClicked: () -> Unit = {},
   ttsController: TtsPlaybackController? = null,
   availableSkills: List<Skill> = emptyList(),
@@ -269,7 +270,7 @@ fun ChatPanel(
       audioClipMessageCount
     }
 
-  var curMessage by remember { mutableStateOf("") } // Correct state
+  var curMessage by remember(initialMessage) { mutableStateOf(initialMessage.orEmpty()) }
   val focusManager = LocalFocusManager.current
 
   // List state to control scrolling.
