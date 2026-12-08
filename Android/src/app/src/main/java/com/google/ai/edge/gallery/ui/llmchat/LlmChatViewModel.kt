@@ -33,6 +33,9 @@ import com.google.ai.edge.gallery.agent.sessions.LlmSessionManager
 import com.google.ai.edge.gallery.agent.sessions.formatAttachedFilePrompt
 import com.google.ai.edge.gallery.agent.sessions.generateSessionId
 import com.google.ai.edge.gallery.common.SystemPromptHelper
+import com.google.ai.edge.gallery.fpai.FpAiAssistantPromptComposer
+import com.google.ai.edge.gallery.fpai.FpAiPersonaModule
+import com.google.ai.edge.gallery.fpai.FpAiPromptContext
 import com.google.ai.edge.gallery.common.metrics.InferenceMetrics
 import com.google.ai.edge.gallery.common.metrics.MetricsTracker
 import com.google.ai.edge.gallery.data.Config
@@ -545,7 +548,17 @@ open class LlmChatViewModelBase(
   protected open suspend fun resolveSystemInstructionForReset(
     model: Model,
     baseSystemInstruction: String?,
-  ): String? = baseSystemInstruction?.ifEmpty { null }
+  ): String? =
+    FpAiAssistantPromptComposer.compose(
+      basePrompt = baseSystemInstruction,
+      context =
+        FpAiPromptContext(
+          taskId = currentTaskId,
+          model = model,
+          ownerProfile = dataStoreRepository?.readOwnerProfile() ?: com.google.ai.edge.gallery.data.FpAiUserProfile(),
+        ),
+      modules = listOf(FpAiPersonaModule),
+    )
 
   /** Hook invoked when resetting the session inside [generateResponse] succeeds. */
   protected open fun onRuntimeResetSucceeded(model: Model) {}

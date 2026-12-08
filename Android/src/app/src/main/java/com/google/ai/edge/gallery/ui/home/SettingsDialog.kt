@@ -154,6 +154,11 @@ fun SettingsDialog(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.offset(y = (-6).dp),
           )
+          Text(
+            stringResource(R.string.app_developer),
+            style = labelSmallNarrow,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
         }
 
         Column(

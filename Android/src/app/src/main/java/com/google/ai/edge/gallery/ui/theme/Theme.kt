@@ -213,9 +213,9 @@ val lightCustomColors =
     warningTextColor = Color(0xffe37400),
     errorContainerColor = Color(0xfffce8e6),
     errorTextColor = Color(0xffd93025),
-    newFeatureContainerColor = Color(0xFFEEDCFE),
-    newFeatureTextColor = Color(0xFF400B84),
-    bgStarColor = Color(0x3A669AF5),
+    newFeatureContainerColor = Color(0xFFDCEBFF),
+    newFeatureTextColor = Color(0xFF143A68),
+    bgStarColor = Color(0x3A168CFF),
     promoBannerBgBrush =
       Brush.linearGradient(
         colorStops =
@@ -245,51 +245,51 @@ val lightCustomColors =
 
 val darkCustomColors =
   CustomColors(
-    appTitleGradientColors = listOf(Color(0xFF85B1F8), Color(0xFF3174F1)),
-    tabHeaderBgColor = Color(0xFF3174F1),
+    appTitleGradientColors = listOf(Color(0xFFB8E8FF), Color(0xFF168CFF)),
+    tabHeaderBgColor = Color(0xFF075EB5),
     taskCardBgColor = surfaceContainerHighDark,
     taskBgColors =
       listOf(
         // red
-        Color(0xFF181210),
+        Color(0xFF0D1420),
         // green
-        Color(0xFF131711),
+        Color(0xFF0B1725),
         // blue
-        Color(0xFF191924),
+        Color(0xFF0C1724),
         // yellow
-        Color(0xFF1A1813),
+        Color(0xFF101D2D),
       ),
     taskBgGradientColors =
       listOf(
         // red
-        listOf(Color(0xFFE25F57), Color(0xFFDB372D)),
+        listOf(Color(0xFF54C5FF), Color(0xFF168CFF)),
         // green
-        listOf(Color(0xFF41A15F), Color(0xFF128937)),
+        listOf(Color(0xFF31A8FF), Color(0xFF0871D1)),
         // blue
-        listOf(Color(0xFF669DF6), Color(0xFF3174F1)),
+        listOf(Color(0xFF63D8FF), Color(0xFF188FFF)),
         // yellow
-        listOf(Color(0xFFFDD45D), Color(0xFFCAA12A)),
+        listOf(Color(0xFF479FFF), Color(0xFF0C64BB)),
       ),
     taskIconColors =
       listOf(
         // red.
-        Color(0xFFE25F57),
+        Color(0xFF54C5FF),
         // green
-        Color(0xFF41A15F),
+        Color(0xFF31A8FF),
         // blue
-        Color(0xFF669DF6),
+        Color(0xFF63D8FF),
         // yellow
-        Color(0xFFCAA12A),
+        Color(0xFF168CFF),
       ),
-    taskIconShapeBgColor = Color(0xFF202124),
-    homeBottomGradient = listOf(Color(0x00F8F9FF), Color(0x1AF6AD01)),
-    agentBubbleBgColor = Color(0xFF1b1c1d),
-    userBubbleBgColor = Color(0xFF1f3760),
-    linkColor = Color(0xFF9DCAFC),
+    taskIconShapeBgColor = Color(0xFF101A27),
+    homeBottomGradient = listOf(Color(0x00000000), Color(0x220078FF)),
+    agentBubbleBgColor = Color(0xFF0B121C),
+    userBubbleBgColor = Color(0xFF0B3159),
+    linkColor = Color(0xFF71C9FF),
     successColor = Color(0xFFA1CE83),
     positiveStrokeColor = Color(0xff3d860b),
     negativeStrokeColor = Color(0xffd93025),
-    lassoStrokeColor = Color(0xFF00639B),
+    lassoStrokeColor = Color(0xFF168CFF),
     recordButtonBgColor = Color(0xFFEE675C),
     waveFormBgColor = Color(0xFFaaaaaa),
     modelInfoIconColor = Color(0xFFCCCCCC),
@@ -297,12 +297,12 @@ val darkCustomColors =
     warningTextColor = Color(0xfffcc934),
     errorContainerColor = Color(0xff523a3b),
     errorTextColor = Color(0xffee675c),
-    newFeatureContainerColor = Color(0xFFEEDCFE),
-    newFeatureTextColor = Color(0xFF400B84),
-    bgStarColor = Color(0x19346BF0),
+    newFeatureContainerColor = Color(0xFF0B3159),
+    newFeatureTextColor = Color(0xFFD6E9FF),
+    bgStarColor = Color(0x4A168CFF),
     promoBannerBgBrush =
       Brush.linearGradient(
-        colorStops = arrayOf(0.0f to Color(0x82183570), 0.8077f to Color(0x820A122D)),
+        colorStops = arrayOf(0.0f to Color(0x82305278), 0.8077f to Color(0x82050A12)),
         start = Offset(0f, 0f),
         end = Offset(0f, Float.POSITIVE_INFINITY),
       ),
@@ -310,15 +310,15 @@ val darkCustomColors =
       Brush.linearGradient(
         colorStops =
           arrayOf(
-            0.2442f to Color(0x6F0F41F8),
-            0.4296f to Color(0x6F1685F8),
-            0.6651f to Color(0x6F809EF3),
+            0.2442f to Color(0x6F075EB5),
+            0.4296f to Color(0x6F168CFF),
+            0.6651f to Color(0x6F54C5FF),
           ),
         start = Offset(0f, 1f),
         end = Offset(1f, 0f),
       ),
-    cameraHudGlowColor = primaryLight,
-    onCameraHudGlowColor = onPrimaryLight,
+    cameraHudGlowColor = primaryDark,
+    onCameraHudGlowColor = onPrimaryDark,
     vocabGamePalette = darkVocabGamePalette,
   )
 

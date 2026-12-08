@@ -144,6 +144,12 @@ message UserData {
   repeated ChatSessionProto chat_sessions = 3;
   // MCP server URL to MCP auth data.
   map<string, McpAuth> mcp_auths = 4;
+  OwnerProfileProto owner_profile = 5;
+}
+
+message OwnerProfileProto {
+  string name = 1;
+  string about = 2;
 }
 
 enum FillMode {

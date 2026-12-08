@@ -272,6 +272,25 @@ data class AllowedModel(
       resolvedLearnMoreUrl = "https://developers.google.com/ml-kit/terms"
     }
 
+    val fpAiDisplayName = FpAiModelAliases.displayName(modelId)
+    val attributedDescription =
+      if (fpAiDisplayName == null) {
+        finalDescription
+      } else {
+        buildString {
+          append(finalDescription)
+          if (isNotBlank()) append("\n\n")
+          append("Underlying model: ")
+          if (modelId.isNotBlank()) {
+            append("[$name](https://huggingface.co/$modelId)")
+          } else {
+            append(name)
+          }
+          if (modelId.isNotBlank()) append(" (`$modelId`)")
+          append(".")
+        }
+      }
+
     // Misc.
     var showRunAgainButton = true
     if (isLlmModel) {
@@ -337,7 +356,8 @@ data class AllowedModel(
     return Model(
       name = name,
       modelId = modelId,
-      info = finalDescription,
+      displayName = fpAiDisplayName.orEmpty(),
+      info = attributedDescription,
       minDeviceMemoryInGb = minDeviceMemoryInGb,
       configs = configs,
       showRunAgainButton = showRunAgainButton,

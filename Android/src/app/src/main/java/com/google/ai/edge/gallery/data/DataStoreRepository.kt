@@ -36,6 +36,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 interface DataStoreRepository {
+  fun saveOwnerProfile(profile: FpAiUserProfile)
+
+  fun readOwnerProfile(): FpAiUserProfile
+
   fun saveTextInputHistory(history: List<String>)
 
   fun readTextInputHistory(): List<String>
@@ -189,6 +193,37 @@ class DefaultDataStoreRepository(
   private val benchmarkResultsDataStore: DataStore<BenchmarkResults>,
   private val skillsDataStore: DataStore<Skills>,
 ) : DataStoreRepository {
+  override fun saveOwnerProfile(profile: FpAiUserProfile) {
+    val name = profile.name.trim()
+    require(name.isNotEmpty()) { "Profile name must not be blank" }
+    runBlocking {
+      userDataDataStore.updateData { userData ->
+        userData.toBuilder()
+          .setOwnerProfile(
+            com.google.ai.edge.gallery.proto.OwnerProfileProto.newBuilder()
+              .setName(name)
+              .setAbout(profile.about.trim())
+              .build()
+          )
+          .build()
+      }
+    }
+  }
+
+  override fun readOwnerProfile(): FpAiUserProfile {
+    return runBlocking {
+      val userData = userDataDataStore.data.first()
+      if (!userData.hasOwnerProfile()) {
+        FpAiUserProfile()
+      } else {
+        FpAiUserProfile(
+          name = userData.ownerProfile.name.ifBlank { DEFAULT_OWNER_PROFILE_NAME },
+          about = userData.ownerProfile.about,
+        )
+      }
+    }
+  }
+
   override fun saveTextInputHistory(history: List<String>) {
     runBlocking {
       dataStore.updateData { settings ->
@@ -214,8 +249,8 @@ class DefaultDataStoreRepository(
     return runBlocking {
       val settings = dataStore.data.first()
       val curTheme = settings.theme
-      // Use "auto" as the default theme.
-      if (curTheme == Theme.THEME_UNSPECIFIED) Theme.THEME_AUTO else curTheme
+      // Use the branded dark theme by default; an explicit theme choice is preserved.
+      if (curTheme == Theme.THEME_UNSPECIFIED) Theme.THEME_DARK else curTheme
     }
   }
 
