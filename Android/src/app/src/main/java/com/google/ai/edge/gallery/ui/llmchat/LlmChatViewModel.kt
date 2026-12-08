@@ -41,6 +41,7 @@ import com.google.ai.edge.gallery.common.metrics.MetricsTracker
 import com.google.ai.edge.gallery.data.Config
 import com.google.ai.edge.gallery.data.ConfigKeys
 import com.google.ai.edge.gallery.data.DataStoreRepository
+import com.google.ai.edge.gallery.data.FpAiUserProfile
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.SystemPromptRepository
 import com.google.ai.edge.gallery.data.Task
@@ -555,7 +556,13 @@ open class LlmChatViewModelBase(
         FpAiPromptContext(
           taskId = currentTaskId,
           model = model,
-          ownerProfile = dataStoreRepository?.readOwnerProfile() ?: com.google.ai.edge.gallery.data.FpAiUserProfile(),
+          ownerProfile =
+            if (FpAiPersonaModule.supportsTask(currentTaskId)) {
+              dataStoreRepository?.let { withContext(ioDispatcher) { it.readOwnerProfile() } }
+                ?: FpAiUserProfile()
+            } else {
+              FpAiUserProfile()
+            },
         ),
       modules = listOf(FpAiPersonaModule),
     )

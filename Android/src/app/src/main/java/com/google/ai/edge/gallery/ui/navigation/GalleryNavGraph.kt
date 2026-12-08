@@ -176,7 +176,6 @@ fun GalleryNavHost(
 ) {
   val lifecycleOwner = LocalLifecycleOwner.current
   val activity = LocalActivity.current
-  val skipStartupChat = remember { activity?.intent?.data != null }
   var pickedTask by remember { mutableStateOf<Task?>(null) }
   var enableHomeScreenAnimation by remember { mutableStateOf(true) }
   var enableModelListAnimation by remember { mutableStateOf(true) }
@@ -234,22 +233,6 @@ fun GalleryNavHost(
         onModelsClicked = { navController.navigate(ROUTE_MODEL_MANAGER) },
         onNotificationsClicked = { navController.navigate(ROUTE_NOTIFICATIONS) },
         modifier = modifier,
-        openChatAtStartup = !skipStartupChat,
-        onOpenChatAtStartup = { task ->
-          val savedModelName = modelManagerUiState.lastMainModelByTaskId[task.id]
-          val model =
-            task.models.firstOrNull { it.name == savedModelName }
-              ?: task.models.firstOrNull {
-                modelManagerUiState.modelDownloadStatus[it.name]?.status ==
-                  ModelDownloadStatusType.SUCCEEDED
-              }
-              ?: task.models.first()
-          modelManagerViewModel.selectModel(model)
-          navController.navigate(modelRoute(task.id, model.name)) {
-            popUpTo(ROUTE_HOMESCREEN) { inclusive = false }
-            launchSingleTop = true
-          }
-        },
         onSubmitPrompt = { task, model, prompt ->
           modelManagerViewModel.selectModel(model)
           navController.navigate(modelRoute(task.id, model.name, prompt)) {

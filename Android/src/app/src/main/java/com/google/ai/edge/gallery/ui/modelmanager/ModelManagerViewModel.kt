@@ -81,6 +81,9 @@ import com.google.ai.edge.gallery.data.resetInitialization
 import com.google.ai.edge.gallery.data.supplementary.SpeechSelectionUseCase
 import com.google.ai.edge.gallery.data.supplementary.SupplementarySpeechModelRepository
 import com.google.ai.edge.gallery.di.IoDispatcher
+import com.google.ai.edge.gallery.fpai.FpAiAssistantPromptComposer
+import com.google.ai.edge.gallery.fpai.FpAiPersonaModule
+import com.google.ai.edge.gallery.fpai.FpAiPromptContext
 import com.google.ai.edge.gallery.firebaseAnalytics
 import com.google.ai.edge.gallery.huggingface.HfUrlInfo
 import com.google.ai.edge.gallery.huggingface.HuggingFaceApiClient
@@ -1609,7 +1612,24 @@ constructor(
       }
 
       // Call the model initialization function.
-      val systemPrompt = SystemPromptHelper.getEffectiveSystemPrompt(systemPromptRepository, task)
+      val baseSystemPrompt = SystemPromptHelper.getEffectiveSystemPrompt(systemPromptRepository, task)
+      val systemPrompt =
+        FpAiAssistantPromptComposer.compose(
+          basePrompt = baseSystemPrompt,
+          context =
+            FpAiPromptContext(
+              taskId = task.id,
+              model = model,
+              ownerProfile =
+                if (FpAiPersonaModule.supportsTask(task.id)) {
+                  withContext(ioDispatcher) { dataStoreRepository.readOwnerProfile() }
+                } else {
+                  com.google.ai.edge.gallery.data.FpAiUserProfile()
+                },
+            ),
+          modules = listOf(FpAiPersonaModule),
+        )
+          .orEmpty()
       withContext(ioDispatcher) {
         getCustomTaskByTaskId(id = task.id)
           ?.initializeModelFn(

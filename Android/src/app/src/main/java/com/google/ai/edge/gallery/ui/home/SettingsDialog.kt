@@ -51,6 +51,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -110,6 +111,10 @@ fun SettingsDialog(
 ) {
   var selectedTheme by remember { mutableStateOf(curThemeOverride) }
   var selectedFirebaseAnalytics by remember { mutableStateOf(curFirebaseAnalytics) }
+  var ownerProfile by remember {
+    mutableStateOf(modelManagerViewModel.dataStoreRepository.readOwnerProfile())
+  }
+  var ownerProfileSaved by remember { mutableStateOf(false) }
   var hfToken by remember { mutableStateOf(modelManagerViewModel.getTokenStatusAndData().data) }
   val dateFormatter = remember {
     DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
@@ -166,6 +171,67 @@ fun SettingsDialog(
           verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
           val context = LocalContext.current
+          Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Text(
+              "Your FP AI profile",
+              style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+            )
+            Text(
+              "Stored on this device and used to personalize future assistant conversations. " +
+                "The developer credit remains Fenil Pansuriya.",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedTextField(
+              value = ownerProfile.name,
+              onValueChange = {
+                ownerProfile = ownerProfile.copy(name = it)
+                ownerProfileSaved = false
+              },
+              label = { Text("Your name") },
+              singleLine = true,
+              modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+              value = ownerProfile.about,
+              onValueChange = {
+                ownerProfile = ownerProfile.copy(about = it)
+                ownerProfileSaved = false
+              },
+              label = { Text("About you (optional)") },
+              minLines = 2,
+              maxLines = 4,
+              modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              if (ownerProfileSaved) {
+                Text(
+                  "Saved on this device",
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              Button(
+                enabled = ownerProfile.name.isNotBlank(),
+                onClick = {
+                  val profile = ownerProfile.copy(name = ownerProfile.name.trim())
+                  modelManagerViewModel.dataStoreRepository.saveOwnerProfile(profile)
+                  ownerProfile = profile
+                  ownerProfileSaved = true
+                },
+              ) {
+                Text("Save profile")
+              }
+            }
+          }
+
           // Theme switcher.
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(

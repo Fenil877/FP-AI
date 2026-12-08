@@ -63,6 +63,8 @@ object FpAiPersonaModule : FpAiPromptModule {
       BuiltInTaskId.LLM_AGENT_CHAT,
     )
 
+  fun supportsTask(taskId: String): Boolean = taskId in assistantTaskIds
+
   private const val PERSONA_PROMPT =
     "You are FP AI. Be clear, thoughtful, and concise. Respect the selected model's actual " +
       "capabilities and the tools available in this task. Do not claim access or abilities you do " +
@@ -74,7 +76,7 @@ object FpAiPersonaModule : FpAiPromptModule {
       "companies or model providers unless the user asks about technical model attribution."
 
   override suspend fun systemPromptContribution(context: FpAiPromptContext): String? {
-    if (context.taskId !in assistantTaskIds) return null
+    if (!supportsTask(context.taskId)) return null
 
     val name = context.ownerProfile.name.ifBlank { FpAiUserProfile().name }
     val about = context.ownerProfile.about.trim()

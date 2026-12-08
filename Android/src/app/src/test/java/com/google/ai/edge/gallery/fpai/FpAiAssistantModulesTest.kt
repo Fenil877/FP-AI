@@ -17,6 +17,7 @@
 package com.google.ai.edge.gallery.fpai
 
 import com.google.ai.edge.gallery.data.BuiltInTaskId
+import com.google.ai.edge.gallery.data.FpAiUserProfile
 import com.google.ai.edge.gallery.data.Model
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -43,9 +44,30 @@ class FpAiAssistantModulesTest {
   @Test
   fun personaIsLimitedToAssistantTasks() = runBlocking {
     val chatContext = FpAiPromptContext(taskId = BuiltInTaskId.LLM_CHAT, model = model)
+    val agentContext = FpAiPromptContext(taskId = BuiltInTaskId.LLM_AGENT_CHAT, model = model)
     val otherContext = FpAiPromptContext(taskId = "custom_task", model = model)
 
     assertTrue(FpAiPersonaModule.systemPromptContribution(chatContext).orEmpty().contains("FP AI"))
+    assertTrue(FpAiPersonaModule.systemPromptContribution(agentContext).orEmpty().contains("FP AI"))
     assertNull(FpAiPersonaModule.systemPromptContribution(otherContext))
+  }
+
+  @Test
+  fun personaUsesSavedProfileAndLanguageSpecificIntroductions() = runBlocking {
+    val profile = FpAiUserProfile(name = "Avery", about = "Prefers short answers.")
+    val prompt =
+      FpAiPersonaModule.systemPromptContribution(
+        FpAiPromptContext(
+          taskId = BuiltInTaskId.LLM_CHAT,
+          model = model,
+          ownerProfile = profile,
+        )
+      )
+
+    assertTrue(prompt.orEmpty().contains("I am FP AI, developed by Fenil Pansuriya."))
+    assertTrue(prompt.orEmpty().contains("मैं FP AI हूँ"))
+    assertTrue(prompt.orEmpty().contains("હું FP AI છું"))
+    assertTrue(prompt.orEmpty().contains("The user's name is Avery"))
+    assertTrue(prompt.orEmpty().contains("Prefers short answers."))
   }
 }

@@ -173,8 +173,6 @@ fun HomeScreen(
   onNotificationsClicked: () -> Unit,
   enableAnimation: Boolean,
   modifier: Modifier = Modifier,
-  openChatAtStartup: Boolean = false,
-  onOpenChatAtStartup: (Task) -> Unit = navigateToTaskScreen,
   onSubmitPrompt: (Task, Model, String) -> Unit = { task, _, _ -> navigateToTaskScreen(task) },
 ) {
   val uiState by modelManagerViewModel.uiState.collectAsState()
@@ -198,25 +196,6 @@ fun HomeScreen(
       ?: chatModels.firstOrNull()
   var prompt by remember { mutableStateOf("") }
   val keyboardController = LocalSoftwareKeyboardController.current
-  var didOpenStartupChat by remember { mutableStateOf(false) }
-
-  LaunchedEffect(
-    openChatAtStartup,
-    showTosDialog,
-    uiState.loadingModelAllowlist,
-    startupChatTask,
-  ) {
-    if (
-      openChatAtStartup &&
-        !showTosDialog &&
-        !uiState.loadingModelAllowlist &&
-        startupChatTask != null &&
-        !didOpenStartupChat
-    ) {
-      didOpenStartupChat = true
-      onOpenChatAtStartup(startupChatTask)
-    }
-  }
 
   val categoryMap: Map<String, CategoryInfo> =
     remember(tasks) { tasks.associateBy { it.category.id }.mapValues { it.value.category } }
@@ -252,14 +231,7 @@ fun HomeScreen(
     }
 
   // Show home screen content when TOS has been accepted.
-  val openingChatAtStartup =
-    openChatAtStartup &&
-      !showTosDialog &&
-      !uiState.loadingModelAllowlist &&
-      startupChatTask != null &&
-      !didOpenStartupChat
-
-  if (!showTosDialog && !openingChatAtStartup) {
+  if (!showTosDialog) {
     // The code below manages the display of the model allowlist loading indicator with a debounced
     // delay. It ensures that a progress indicator is only shown if the loading operation
     // (represented by `uiState.loadingModelAllowlist`) takes longer than 200 milliseconds.
