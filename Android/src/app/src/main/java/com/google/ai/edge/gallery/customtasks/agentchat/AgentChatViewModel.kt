@@ -20,9 +20,13 @@ import com.google.ai.edge.gallery.agent.AgentChatExecutor
 import com.google.ai.edge.gallery.agent.AgentRuntimeExecutor
 import com.google.ai.edge.gallery.agent.sessions.LlmSessionManager
 import com.google.ai.edge.gallery.data.DataStoreRepository
+import com.google.ai.edge.gallery.data.FpAiUserProfile
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.SystemPromptRepository
 import com.google.ai.edge.gallery.di.IoDispatcher
+import com.google.ai.edge.gallery.fpai.FpAiAssistantPromptComposer
+import com.google.ai.edge.gallery.fpai.FpAiPersonaModule
+import com.google.ai.edge.gallery.fpai.FpAiPromptContext
 import com.google.ai.edge.gallery.proto.ChatSessionProto
 import com.google.ai.edge.gallery.proto.Skill
 import com.google.ai.edge.gallery.skills.ConversationSkillsProvider
@@ -224,11 +228,22 @@ constructor(
     val rawTemplate =
       agentBaseSystemPromptTemplate
         ?: baseSystemInstruction?.takeIf { it.isNotEmpty() }
-        ?: return null
-    return formatAgentSystemInstructions(
-      baseSystemPrompt = rawTemplate,
-      availableSkills = conversationSkillsProvider.getAvailableSkills(),
-      toolsPrompt = agentToolsPrompt,
+        .orEmpty()
+    val agentInstructions =
+      formatAgentSystemInstructions(
+        baseSystemPrompt = rawTemplate,
+        availableSkills = conversationSkillsProvider.getAvailableSkills(),
+        toolsPrompt = agentToolsPrompt,
+      )
+    return FpAiAssistantPromptComposer.compose(
+      basePrompt = agentInstructions,
+      context =
+        FpAiPromptContext(
+          taskId = currentTaskId,
+          model = model,
+          ownerProfile = dataStoreRepository?.readOwnerProfile() ?: FpAiUserProfile(),
+        ),
+      modules = listOf(FpAiPersonaModule),
     )
   }
 
