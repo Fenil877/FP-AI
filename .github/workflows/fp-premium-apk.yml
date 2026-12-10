@@ -17,8 +17,12 @@ jobs:
           java-version: '21'
       - name: Install Android SDK
         run: |
-          sdkmanager --list_installed
-          sdkmanager "platforms;android-37.0"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --list_installed
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-37.0"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
       - name: Build APK
         working-directory: Android/src
         run: bash gradlew :app:assembleDebug --no-daemon
