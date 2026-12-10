@@ -115,7 +115,7 @@ fun ModelPicker(
         Spacer(modifier = Modifier.width(24.dp))
         Column(modifier = Modifier.weight(1f)) {
           Text(
-            model.displayName.ifEmpty { model.name },
+            if (task.id == "llm_chat" || task.id == "llm_agent_chat") { if (task.models.indexOfFirst { it.name == model.name } == 0) "FP AI Pro Ultra" else "FP Pro Plus" } else model.displayName.ifEmpty { model.name },
             style = MaterialTheme.typography.bodyMedium,
           )
           if (!model.isAiCore) {
