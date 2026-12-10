@@ -43,7 +43,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import com.google.ai.edge.gallery.ui.common.RotationalLoader
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import com.google.ai.edge.gallery.R
 
 /** Composable function to display a loading indicator. */
 @Composable
@@ -68,7 +70,11 @@ fun MessageBodyLoading(message: ChatMessageLoading? = null) {
     verticalAlignment = Alignment.CenterVertically,
     modifier = Modifier.fillMaxWidth(),
   ) {
-    RotationalLoader(size = 24.dp)
+    Image(
+      painter = painterResource(R.drawable.fp_ai_emblem),
+      contentDescription = "FP AI is responding",
+      modifier = Modifier.size(32.dp).graphicsLayer { alpha = iconAlpha },
+    )
 
     if (message?.extraProgressLabel?.isNotEmpty() == true) {
       AnimatedContent(
