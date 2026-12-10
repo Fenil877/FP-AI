@@ -28,6 +28,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -119,6 +122,16 @@ fun ModelPageAppBar(
   expandedHeight: Dp = TopAppBarDefaults.TopAppBarExpandedHeight,
 ) {
   var showConfigDialog by remember { mutableStateOf(false) }
+  var showFpAbout by remember { mutableStateOf(false) }
+  val isFpChat = task.id == BuiltInTaskId.LLM_CHAT || task.id == BuiltInTaskId.LLM_AGENT_CHAT
+  if (showFpAbout) {
+    AlertDialog(
+      onDismissRequest = { showFpAbout = false },
+      title = { Text("FP AI") },
+      text = { Text("App owner: Fenil Pansuriya\n\nUnderlying model: ${model.displayName.ifBlank { model.name }}\nOn-device AI") },
+      confirmButton = { TextButton(onClick = { showFpAbout = false }) { Text("Close") } },
+    )
+  }
   val modelManagerUiState by modelManagerViewModel.uiState.collectAsStateWithLifecycle()
   val curDownloadStatus = modelManagerUiState.modelDownloadStatus[model.name]
   val initStatus by model.initStatusFlow.collectAsStateWithLifecycle()
@@ -169,7 +182,8 @@ fun ModelPageAppBar(
             Icon(icon, tint = tintColor, modifier = Modifier.size(24.dp), contentDescription = null)
           }
           Text(
-            task.label,
+            if (isFpChat) "FP AI" else task.label,
+            modifier = Modifier.clickable { showFpAbout = true },
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
           )
