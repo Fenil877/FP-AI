@@ -89,7 +89,7 @@ fun ModelPickerChip(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-      val modelName = initialModel.displayName.ifEmpty { initialModel.name }
+      val modelName = if (task.id == "llm_chat" || task.id == "llm_agent_chat") { if (task.models.indexOfFirst { it.name == initialModel.name } == 0) "FP AI Pro Ultra" else "FP Pro Plus" } else initialModel.displayName.ifEmpty { initialModel.name }
       val cdChangeModel = stringResource(R.string.cd_change_model, modelName)
       Row(
         verticalAlignment = Alignment.CenterVertically,
