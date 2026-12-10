@@ -22,7 +22,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.fenilpansuriya.fpai.ui.modelmanager.ModelManagerViewModel
 import com.fenilpansuriya.fpai.ui.navigation.GalleryNavHost
-import com.fenilpansuriya.fpai.ui.tos.TosViewModel
+import com.fenilpansuriya.fpai.ui.common.tos.TosViewModel
 
 /** Top level composable representing the main screen of the application. */
 @Composable
