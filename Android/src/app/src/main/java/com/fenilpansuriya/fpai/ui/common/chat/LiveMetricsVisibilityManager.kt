@@ -18,8 +18,8 @@ package com.fenilpansuriya.fpai.ui.common.chat
 
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import com.fenilpansuriya.fpai.FPAIEvent.BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE
-import com.fenilpansuriya.fpai.FPAIEvent.ButtonClickAction
+import com.fenilpansuriya.fpai.BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE
+import com.fenilpansuriya.fpai.ButtonClickAction
 import com.fenilpansuriya.fpai.common.logButtonClick
 import com.fenilpansuriya.fpai.data.DataStoreRepository
 import com.fenilpansuriya.fpai.data.Model

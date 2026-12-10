@@ -17,16 +17,19 @@
 package com.fenilpansuriya.fpai
 
 import androidx.compose.runtime.Composable
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.fenilpansuriya.fpai.ui.modelmanager.ModelManagerViewModel
-import com.fenilpansuriya.fpai.ui.navigation.FPAINavHost
+import com.fenilpansuriya.fpai.ui.navigation.GalleryNavHost
+import com.fenilpansuriya.fpai.ui.tos.TosViewModel
 
 /** Top level composable representing the main screen of the application. */
 @Composable
 fun FPAIApp(
   navController: NavHostController = rememberNavController(),
   modelManagerViewModel: ModelManagerViewModel,
+  tosViewModel: TosViewModel = hiltViewModel(),
 ) {
-  FPAINavHost(navController = navController, modelManagerViewModel = modelManagerViewModel)
+  GalleryNavHost(navController = navController, modelManagerViewModel = modelManagerViewModel, tosViewModel = tosViewModel)
 }

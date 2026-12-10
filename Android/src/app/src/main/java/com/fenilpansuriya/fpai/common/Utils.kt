@@ -41,7 +41,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
-import com.fenilpansuriya.fpai.FPAIEvent.ButtonClickAction
+import com.fenilpansuriya.fpai.ButtonClickAction
 import com.fenilpansuriya.fpai.FPAIAnalytics.logFPAIEvent
 import com.fenilpansuriya.fpai.FPAIEvent
 import com.fenilpansuriya.fpai.data.SAMPLE_RATE

@@ -19,7 +19,7 @@ package com.fenilpansuriya.fpai.common.metrics
 import android.os.Bundle
 import android.util.Log
 import com.fenilpansuriya.fpai.FPAIEvent
-import com.fenilpansuriya.fpai.FPAIEvent.InferenceMetricsParam
+import com.fenilpansuriya.fpai.InferenceMetricsParam
 import com.fenilpansuriya.fpai.data.Model
 import com.fenilpansuriya.fpai.firebaseAnalytics
 import com.fenilpansuriya.fpai.proto.LlmConfig

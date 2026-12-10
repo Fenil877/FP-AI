@@ -101,11 +101,11 @@
         <activity
             android:name="com.google.android.gms.oss.licenses.OssLicensesMenuActivity"
             android:exported="true"
-            android:theme="@style/Theme.Gallery.OssLicenses" />
+            android:theme="@style/Theme.FPAI.OssLicenses" />
         <activity
             android:name="com.google.android.gms.oss.licenses.OssLicensesActivity"
             android:exported="true"
-            android:theme="@style/Theme.Gallery.OssLicenses" />
+            android:theme="@style/Theme.FPAI.OssLicenses" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
