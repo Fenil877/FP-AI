@@ -177,9 +177,11 @@ fun ModelPageAppBar(
           val tintColor =
             if (useThemeColor) MaterialTheme.colorScheme.onSurface
             else getTaskIconColor(task = task)
-          val icon = task.icon ?: task.iconVectorResourceId?.let { ImageVector.vectorResource(it) }
+          val icon =
+            if (isFpChat) ImageVector.vectorResource(R.drawable.fp_ai_emblem)
+            else task.icon ?: task.iconVectorResourceId?.let { ImageVector.vectorResource(it) }
           if (icon != null) {
-            Icon(icon, tint = tintColor, modifier = Modifier.size(24.dp), contentDescription = null)
+            Icon(icon, tint = if (isFpChat) androidx.compose.ui.graphics.Color.Unspecified else tintColor, modifier = Modifier.size(24.dp), contentDescription = null)
           }
           Text(
             if (isFpChat) "FP AI" else task.label,
