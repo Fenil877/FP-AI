@@ -836,13 +836,17 @@ fun ChatPanel(
         if (
           messages.isEmpty() &&
             pickedImagesCount == 0 &&
-            pickedAudioClipsCount == 0 &&
-            !isFirstInitializing
+            pickedAudioClipsCount == 0
         ) {
           emptyStateComposable(selectedModel)
         }
 
-        ModelInitializingPanel(visible = isFirstInitializing)
+        if (isFirstInitializing) {
+          androidx.compose.material3.LinearProgressIndicator(
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(2.dp),
+            color = MaterialTheme.colorScheme.primary,
+          )
+        }
 
         FloatingBanner(
           visible = showImageLimitBanner,
