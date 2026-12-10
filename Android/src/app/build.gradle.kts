@@ -44,7 +44,7 @@ android {
     manifestPlaceholders["appAuthRedirectScheme"] =
         "REPLACE_WITH_YOUR_REDIRECT_SCHEME_IN_HUGGINGFACE_APP"
     manifestPlaceholders["applicationName"] = "com.google.ai.edge.gallery.GalleryApplication"
-    manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
+    manifestPlaceholders["appIcon"] = "@drawable/fp_ai_emblem"
 
     buildConfigField("String", "FEEDBACK_API_KEY", "\"\"")
 
