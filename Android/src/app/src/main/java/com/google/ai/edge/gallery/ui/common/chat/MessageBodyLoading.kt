@@ -28,10 +28,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.HomeRepairService
 import androidx.compose.material3.Icon
@@ -66,7 +65,7 @@ fun MessageBodyLoading(message: ChatMessageLoading? = null) {
     )
 
   Row(
-    horizontalArrangement = Arrangement.SpaceBetween,
+    horizontalArrangement = Arrangement.Center,
     verticalAlignment = Alignment.CenterVertically,
     modifier = Modifier.fillMaxWidth(),
   ) {
@@ -84,6 +83,7 @@ fun MessageBodyLoading(message: ChatMessageLoading? = null) {
         Row(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(6.dp),
+          modifier = Modifier.padding(start = 8.dp),
         ) {
           Icon(
             Icons.Rounded.HomeRepairService,
@@ -98,8 +98,6 @@ fun MessageBodyLoading(message: ChatMessageLoading? = null) {
           )
         }
       }
-    } else {
-      Spacer(modifier = Modifier.width(1.dp))
     }
   }
 }
