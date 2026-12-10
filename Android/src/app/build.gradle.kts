@@ -29,21 +29,20 @@ plugins {
 }
 
 android {
-  namespace = "com.google.ai.edge.gallery"
+  namespace = "com.fenilpansuriya.fpai"
   compileSdk { this.version = release(37) { minorApiLevel = 0 } }
 
   defaultConfig {
-    applicationId = "com.google.aiedge.gallery"
+    applicationId = "com.fenilpansuriya.fpai"
     minSdk = 31
     targetSdk = 37
-    versionCode = 56
-    versionName = "1.0.23"
+    versionCode = 57
+    versionName = "1.1.0"
 
     // Needed for HuggingFace auth workflows.
     // Use the scheme of the "Redirect URLs" in HuggingFace app.
-    manifestPlaceholders["appAuthRedirectScheme"] =
-        "REPLACE_WITH_YOUR_REDIRECT_SCHEME_IN_HUGGINGFACE_APP"
-    manifestPlaceholders["applicationName"] = "com.google.ai.edge.gallery.GalleryApplication"
+    manifestPlaceholders["appAuthRedirectScheme"] = "com.fenilpansuriya.fpai"
+    manifestPlaceholders["applicationName"] = "com.fenilpansuriya.fpai.FPAIApplication"
     manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
 
     buildConfigField("String", "FEEDBACK_API_KEY", "\"\"")
