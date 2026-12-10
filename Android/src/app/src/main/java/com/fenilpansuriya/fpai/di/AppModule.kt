@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Google LLC
+ * Copyright 2025 Fenil Pansuriya
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -195,7 +195,7 @@ internal object AppModule {
     return DefaultChatSessionRepository(userDataDataStore)
   }
 
-  // Provides DownloadRepository
+  // Provices DownloadRepository
   @Provides
   @Singleton
   fun provideDownloadRepository(

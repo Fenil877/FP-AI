@@ -89,6 +89,10 @@ object FPAIAnalytics {
     firebaseAnalytics?.logEvent(name, params)
   }
 
+  /** @Deprecated Use [logFPAIEvent] instead. Kept for backward compatibility. */
+  @Deprecated("Use logFPAIEvent instead", ReplaceWith("logFPAIEvent(name, params)"))
+  fun logGalleryEvent(name: String, params: Bundle) = logFPAIEvent(name, params)
+
   /** Enables or disables Firebase Analytics collection for this app. */
   fun setAnalyticsCollectionEnabled(enabled: Boolean) {
     firebaseAnalyticsDelegate?.setAnalyticsCollectionEnabled(enabled)
@@ -123,6 +127,24 @@ enum class FPAIEvent(val id: String) {
   OSS_MODEL_IMPORT(id = "oss_model_import"),
   DEEP_LINK_OPEN(id = "deep_link_open"),
 }
+
+/** @Deprecated Use [FPAIEvent] instead. Kept for backward compatibility. */
+@Deprecated("Use FPAIEvent instead", ReplaceWith("FPAIEvent"))
+typealias GalleryEvent = FPAIEvent
+
+/** @Deprecated Use [ButtonClickAction] instead. Kept for backward compatibility. */
+@Deprecated("Use ButtonClickAction instead", ReplaceWith("ButtonClickAction"))
+typealias ButtonClickAction = ButtonClickAction
+
+/** @Deprecated Use [InferenceMetricsParam] instead. Kept for backward compatibility. */
+@Deprecated("Use InferenceMetricsParam instead", ReplaceWith("InferenceMetricsParam"))
+typealias InferenceMetricsParam = InferenceMetricsParam
+
+const val BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE = "live_metrics_toggle"
+
+/** @Deprecated Use [FPAIAnalytics] instead. Kept for backward compatibility. */
+@Deprecated("Use FPAIAnalytics instead", ReplaceWith("FPAIAnalytics"))
+typealias GalleryAnalytics = FPAIAnalytics
 
 const val BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE = "live_metrics_toggle"
 
