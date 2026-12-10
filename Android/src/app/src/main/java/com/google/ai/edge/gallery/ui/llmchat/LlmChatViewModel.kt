@@ -175,7 +175,9 @@ open class LlmChatViewModelBase(
     viewModelScope.launch {
       val effectivePrompt =
         SystemPromptHelper.getEffectiveSystemPrompt(systemPromptRepository, task)
-      _uiSystemPrompt.value = effectivePrompt
+      _uiSystemPrompt.value = if (task.id == "llm_chat" || task.id == "llm_agent_chat") {
+        listOf(effectivePrompt, "You are the assistant in FP AI, an app owned by Fenil Pansuriya. Introduce yourself as FP AI. FP AI Pro Ultra and FP Pro Plus are app display labels, not new underlying model architectures. If asked specifically about the underlying model, answer accurately when known. Reply in the user's language.").filter { it.isNotBlank() }.joinToString("\n\n")
+      } else effectivePrompt
     }
   }
 
