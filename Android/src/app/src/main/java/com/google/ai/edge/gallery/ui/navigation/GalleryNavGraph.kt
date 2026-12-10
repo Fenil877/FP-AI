@@ -182,6 +182,31 @@ fun GalleryNavHost(
   var modelSelectionTargetToExpand by remember { mutableStateOf<ModelSelectionTarget?>(null) }
   val modelManagerUiState by modelManagerViewModel.uiState.collectAsState()
 
+  // FP AI: open the chat task once models are available, preserving explicit deep links.
+  var startupHandled by remember { mutableStateOf(false) }
+  val startupActivity = LocalActivity.current
+  LaunchedEffect(modelManagerUiState.tasks) {
+    if (!startupHandled && modelManagerUiState.tasks.isNotEmpty()) {
+      startupHandled = true
+      if (startupActivity?.intent?.data == null &&
+        navController.currentDestination?.route == ROUTE_HOMESCREEN) {
+        val chatTask = modelManagerUiState.tasks.firstOrNull { it.id == "llm_chat" }
+        if (chatTask != null) {
+          pickedTask = chatTask
+          val readyModel = chatTask.models.firstOrNull {
+            modelManagerUiState.modelDownloadStatus[it.name]?.status == ModelDownloadStatusType.SUCCEEDED
+          }
+          if (readyModel != null) {
+            modelManagerViewModel.selectModel(readyModel)
+            navController.navigate(modelRoute(chatTask.id, readyModel.name))
+          } else {
+            navController.navigate(ROUTE_MODEL_LIST)
+          }
+        }
+      }
+    }
+  }
+
   // Track whether app is in foreground.
   DisposableEffect(lifecycleOwner) {
     val observer = LifecycleEventObserver { _, event ->
