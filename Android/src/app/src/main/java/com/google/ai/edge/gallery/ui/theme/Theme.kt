@@ -19,6 +19,9 @@ package com.google.ai.edge.gallery.ui.theme
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -198,9 +201,9 @@ val lightCustomColors =
         Color(0xFFCAA12A),
       ),
     taskIconShapeBgColor = Color.White,
-    homeBottomGradient = listOf(Color(0x00F8F9FF), Color(0xffFFEFC9)),
-    agentBubbleBgColor = Color(0xFFe9eef6),
-    userBubbleBgColor = Color(0xFF32628D),
+    homeBottomGradient = listOf(Color(0x00F8F9FF), Color(0xFFDCEEFF)),
+    agentBubbleBgColor = Color(0xFFE8F2FF),
+    userBubbleBgColor = Color(0xFF075DC9),
     linkColor = Color(0xFF32628D),
     successColor = Color(0xff3d860b),
     positiveStrokeColor = Color(0xff3d860b),
@@ -282,7 +285,7 @@ val darkCustomColors =
         Color(0xFFCAA12A),
       ),
     taskIconShapeBgColor = Color(0xFF202124),
-    homeBottomGradient = listOf(Color(0x00F8F9FF), Color(0x1AF6AD01)),
+    homeBottomGradient = listOf(Color(0x00070F1E), Color(0x55216BFF)),
     agentBubbleBgColor = Color(0xFF101C30),
     userBubbleBgColor = Color(0xFF123C72),
     linkColor = Color(0xFF9DCAFC),
@@ -356,13 +359,24 @@ fun GalleryTheme(content: @Composable () -> Unit) {
   val colorScheme =
     when {
       darkTheme -> darkScheme.copy(primary = Color(0xFF66C7FF), onPrimary = Color(0xFF061525), background = Color(0xFF070F1E), surface = Color(0xFF0B1526), surfaceContainer = Color(0xFF101E33))
-      else -> lightScheme
+      else -> lightScheme.copy(primary = Color(0xFF075DC9), primaryContainer = Color(0xFFDCEEFF), background = Color(0xFFF5F9FF), surface = Color(0xFFFDFEFF), surfaceContainer = Color(0xFFEAF2FF))
     }
 
   val customColorsPalette = if (darkTheme) darkCustomColors else lightCustomColors
 
   CompositionLocalProvider(LocalCustomColors provides customColorsPalette) {
-    MaterialTheme(colorScheme = colorScheme, typography = AppTypography, content = content)
+    MaterialTheme(
+      colorScheme = colorScheme,
+      typography = AppTypography,
+      shapes = Shapes(
+        extraSmall = RoundedCornerShape(8.dp),
+        small = RoundedCornerShape(12.dp),
+        medium = RoundedCornerShape(18.dp),
+        large = RoundedCornerShape(24.dp),
+        extraLarge = RoundedCornerShape(32.dp),
+      ),
+      content = content,
+    )
   }
 
   // Make sure the navigation bar stays transparent on manual theme changes.
