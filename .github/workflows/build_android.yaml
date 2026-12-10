@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: ["main", "repair/fp-ai-complete-redesign"]
-    paths:
-      - 'Android/**'
 
 jobs:
   build_apk:
