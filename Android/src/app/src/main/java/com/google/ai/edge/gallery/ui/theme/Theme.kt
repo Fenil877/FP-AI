@@ -161,7 +161,7 @@ val LocalCustomColors: ProvidableCompositionLocal<CustomColors> = staticComposit
 
 val lightCustomColors =
   CustomColors(
-    appTitleGradientColors = listOf(Color(0xFF85B1F8), Color(0xFF3174F1)),
+    appTitleGradientColors = listOf(Color(0xFF82E8FF), Color(0xFF1675FF)),
     tabHeaderBgColor = Color(0xFF3174F1),
     taskCardBgColor = surfaceContainerLowestLight,
     taskBgColors =
@@ -245,7 +245,7 @@ val lightCustomColors =
 
 val darkCustomColors =
   CustomColors(
-    appTitleGradientColors = listOf(Color(0xFF85B1F8), Color(0xFF3174F1)),
+    appTitleGradientColors = listOf(Color(0xFF82E8FF), Color(0xFF1675FF)),
     tabHeaderBgColor = Color(0xFF3174F1),
     taskCardBgColor = surfaceContainerHighDark,
     taskBgColors =
@@ -283,8 +283,8 @@ val darkCustomColors =
       ),
     taskIconShapeBgColor = Color(0xFF202124),
     homeBottomGradient = listOf(Color(0x00F8F9FF), Color(0x1AF6AD01)),
-    agentBubbleBgColor = Color(0xFF1b1c1d),
-    userBubbleBgColor = Color(0xFF1f3760),
+    agentBubbleBgColor = Color(0xFF101C30),
+    userBubbleBgColor = Color(0xFF123C72),
     linkColor = Color(0xFF9DCAFC),
     successColor = Color(0xFFA1CE83),
     positiveStrokeColor = Color(0xff3d860b),
@@ -355,7 +355,7 @@ fun GalleryTheme(content: @Composable () -> Unit) {
 
   val colorScheme =
     when {
-      darkTheme -> darkScheme
+      darkTheme -> darkScheme.copy(primary = Color(0xFF66C7FF), onPrimary = Color(0xFF061525), background = Color(0xFF070F1E), surface = Color(0xFF0B1526), surfaceContainer = Color(0xFF101E33))
       else -> lightScheme
     }
 
