@@ -43,7 +43,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkQuery
 import com.fenilpansuriya.fpai.AppLifecycleProvider
-import com.fenilpansuriya.fpai.GalleryAnalytics.logFPAIEvent
+import com.fenilpansuriya.fpai.FPAIAnalytics.logFPAIEvent
 import com.fenilpansuriya.fpai.FPAIEvent
 import com.fenilpansuriya.fpai.R
 import com.fenilpansuriya.fpai.analytics.FPAIDeepLinkAnalytics

@@ -84,7 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.fenilpansuriya.fpai.GalleryTopAppBar
+import com.fenilpansuriya.fpai.ui.common.FPAITopAppBar
 import com.fenilpansuriya.fpai.R
 import com.fenilpansuriya.fpai.data.AppBarAction
 import com.fenilpansuriya.fpai.data.AppBarActionType
@@ -295,7 +295,7 @@ fun SectionedModelSelectionContent(
   Scaffold(
     modifier = modifier,
     topBar = {
-      GalleryTopAppBar(
+      FPAITopAppBar(
         title = task.label,
         leftAction = AppBarAction(actionType = AppBarActionType.NAVIGATE_UP, actionFn = navigateUp),
       )

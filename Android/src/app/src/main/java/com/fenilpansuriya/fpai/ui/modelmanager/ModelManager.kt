@@ -31,7 +31,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.fenilpansuriya.fpai.GalleryTopAppBar
+import com.fenilpansuriya.fpai.ui.common.FPAITopAppBar
 import com.fenilpansuriya.fpai.data.AppBarAction
 import com.fenilpansuriya.fpai.data.AppBarActionType
 import com.fenilpansuriya.fpai.data.Model
@@ -76,7 +76,7 @@ fun ModelManager(
   Scaffold(
     modifier = modifier,
     topBar = {
-      GalleryTopAppBar(
+      FPAITopAppBar(
         title = title,
         leftAction = AppBarAction(actionType = AppBarActionType.NAVIGATE_UP, actionFn = navigateUp),
       )

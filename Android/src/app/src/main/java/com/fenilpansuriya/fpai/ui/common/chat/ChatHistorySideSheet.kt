@@ -58,7 +58,7 @@ import com.fenilpansuriya.fpai.R
 
 @Composable
 fun ChatHistorySideSheetContent(
-  history: List<com.google.ai.edge.gallery.proto.ChatSessionProto>,
+  history: List<com.fenilpansuriya.fpai.proto.ChatSessionProto>,
   onHistoryItemClicked: (String) -> Unit,
   onHistoryItemDeleted: (String) -> Unit,
   onHistoryItemsDeleteAll: () -> Unit,

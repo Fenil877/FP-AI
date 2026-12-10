@@ -1,0 +1,582 @@
+<!--
+ Copyright 2025 Fenil Pansuriya
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+  <aapt:attr name="android:drawable">
+    <vector
+        android:width="432dp"
+        android:height="432dp"
+        android:viewportHeight="432"
+        android:viewportWidth="432">
+      <group android:name="fp_ai_group">
+        <group
+            android:name="fp_ai_ring_outer"
+            android:rotation="0"
+            android:scaleX="1.12"
+            android:scaleY="1.12"
+            android:translateX="216.47"
+            android:translateY="216.377">
+          <group
+              android:name="fp_ai_ring_outer_scale"
+              android:scaleX="0"
+              android:scaleY="0"
+              android:translateX="0"
+              android:translateY="0">
+            <path
+                android:name="fp_ai_ring_outer_path"
+                android:fillAlpha="0"
+                android:fillType="nonZero"
+                android:strokeWidth="12"
+                android:strokeColor="#00D4FF"
+                android:pathData="M 0 0 m -120,0 a 120,120 0 1,0 240,0 a 120,120 0 1,0 -240,0" />
+          </group>
+        </group>
+        <group
+            android:name="fp_ai_ring_middle"
+            android:rotation="0"
+            android:scaleX="1.12"
+            android:scaleY="1.12"
+            android:translateX="216.47"
+            android:translateY="216.377">
+          <group
+              android:name="fp_ai_ring_middle_scale"
+              android:rotation="0"
+              android:scaleX="0"
+              android:scaleY="0"
+              android:translateY="0">
+            <path
+                android:name="fp_ai_ring_middle_path"
+                android:fillAlpha="0"
+                android:fillType="nonZero"
+                android:strokeWidth="8"
+                android:strokeColor="#00FFFF"
+                android:pathData="M 0 0 m -80,0 a 80,80 0 1,0 160,0 a 80,80 0 1,0 -160,0" />
+          </group>
+        </group>
+        <group
+            android:name="fp_ai_ring_inner"
+            android:rotation="0"
+            android:scaleX="1.12"
+            android:scaleY="1.12"
+            android:translateX="216.47"
+            android:translateY="216.377">
+          <group
+              android:name="fp_ai_ring_inner_scale"
+              android:rotation="0"
+              android:scaleX="0"
+              android:scaleY="0"
+              android:translateX="0"
+              android:translateY="0">
+            <path
+                android:name="fp_ai_ring_inner_path"
+                android:fillAlpha="1"
+                android:fillType="nonZero"
+                android:fillColor="#00D4FF"
+                android:pathData="M 0 0 m -40,0 a 40,40 0 1,0 80,0 a 40,40 0 1,0 -80,0" />
+          </group>
+        </group>
+        <group
+            android:name="fp_ai_core"
+            android:rotation="0"
+            android:scaleX="1.12"
+            android:scaleY="1.12"
+            android:translateX="216.47"
+            android:translateY="216.377">
+          <group
+              android:name="fp_ai_core_scale"
+              android:rotation="0"
+              android:scaleX="0"
+              android:scaleY="0"
+              android:translateY="0">
+            <path
+                android:name="fp_ai_core_path"
+                android:fillAlpha="1"
+                android:fillType="nonZero"
+                android:fillColor="#00FFFF"
+                android:pathData="M 0 0 m -20,0 a 20,20 0 1,0 40,0 a 20,20 0 1,0 -40,0" />
+          </group>
+        </group>
+      </group>
+    </vector>
+  </aapt:attr>
+  <target android:name="fp_ai_ring_outer_scale">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="250"
+            android:propertyName="scaleX"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="250"
+            android:propertyName="scaleY"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="1083"
+            android:propertyName="scaleX"
+            android:startOffset="250"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="1083"
+            android:propertyName="scaleY"
+            android:startOffset="250"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="783"
+            android:propertyName="scaleX"
+            android:startOffset="1333"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.167,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="783"
+            android:propertyName="scaleY"
+            android:startOffset="1333"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.167,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleX"
+            android:startOffset="2117"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleY"
+            android:startOffset="2117"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_ring_outer">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="1833"
+            android:propertyName="rotation"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="200"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.207,0.857 0.836,0.744 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="800"
+            android:propertyName="rotation"
+            android:startOffset="1833"
+            android:valueFrom="200"
+            android:valueTo="450"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.562,0.307 0.833,0.824 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_ring_middle_scale">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="167"
+            android:propertyName="scaleX"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="167"
+            android:propertyName="scaleY"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="1050"
+            android:propertyName="scaleX"
+            android:startOffset="167"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="1050"
+            android:propertyName="scaleY"
+            android:startOffset="167"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="833"
+            android:propertyName="scaleX"
+            android:startOffset="1217"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.167,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="833"
+            android:propertyName="scaleY"
+            android:startOffset="1217"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.167,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleX"
+            android:startOffset="2050"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleY"
+            android:startOffset="2050"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_ring_middle">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="1833"
+            android:propertyName="rotation"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="200"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.207,0.857 0.836,0.744 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="800"
+            android:propertyName="rotation"
+            android:startOffset="1833"
+            android:valueFrom="200"
+            android:valueTo="450"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.562,0.307 0.833,0.824 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_ring_inner_scale">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="83"
+            android:propertyName="scaleX"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="83"
+            android:propertyName="scaleY"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="1017"
+            android:propertyName="scaleX"
+            android:startOffset="83"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="1017"
+            android:propertyName="scaleY"
+            android:startOffset="83"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="883"
+            android:propertyName="scaleX"
+            android:startOffset="1100"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.333,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="883"
+            android:propertyName="scaleY"
+            android:startOffset="1100"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.333,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleX"
+            android:startOffset="1983"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleY"
+            android:startOffset="1983"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_ring_inner">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="1833"
+            android:propertyName="rotation"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="-200"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.203,0.879 0.837,0.754 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="800"
+            android:propertyName="rotation"
+            android:startOffset="1833"
+            android:valueFrom="-200"
+            android:valueTo="-450"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.583,0.308 0.836,0.785 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_core_scale">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="983"
+            android:propertyName="scaleX"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="983"
+            android:propertyName="scaleY"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.2,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="933"
+            android:propertyName="scaleX"
+            android:startOffset="983"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.333,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="933"
+            android:propertyName="scaleY"
+            android:startOffset="983"
+            android:valueFrom="1"
+            android:valueTo="1"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.333,0 0,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleX"
+            android:startOffset="1917"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="517"
+            android:propertyName="scaleY"
+            android:startOffset="1917"
+            android:valueFrom="1"
+            android:valueTo="0"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.4,0 0.6,1 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="fp_ai_core">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator
+            android:duration="1833"
+            android:propertyName="rotation"
+            android:startOffset="0"
+            android:valueFrom="0"
+            android:valueTo="200"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.207,0.857 0.836,0.744 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+        <objectAnimator
+            android:duration="800"
+            android:propertyName="rotation"
+            android:startOffset="1833"
+            android:valueFrom="200"
+            android:valueTo="450"
+            android:valueType="floatType">
+          <aapt:attr name="android:interpolator">
+            <pathInterpolator android:pathData="M 0.0,0.0 c0.562,0.307 0.833,0.824 1.0,1.0" />
+          </aapt:attr>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+</animated-vector>

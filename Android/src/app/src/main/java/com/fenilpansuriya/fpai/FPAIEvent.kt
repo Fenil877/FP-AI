@@ -132,22 +132,6 @@ enum class FPAIEvent(val id: String) {
 @Deprecated("Use FPAIEvent instead", ReplaceWith("FPAIEvent"))
 typealias GalleryEvent = FPAIEvent
 
-/** @Deprecated Use [ButtonClickAction] instead. Kept for backward compatibility. */
-@Deprecated("Use ButtonClickAction instead", ReplaceWith("ButtonClickAction"))
-typealias ButtonClickAction = ButtonClickAction
-
-/** @Deprecated Use [InferenceMetricsParam] instead. Kept for backward compatibility. */
-@Deprecated("Use InferenceMetricsParam instead", ReplaceWith("InferenceMetricsParam"))
-typealias InferenceMetricsParam = InferenceMetricsParam
-
-const val BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE = "live_metrics_toggle"
-
-/** @Deprecated Use [FPAIAnalytics] instead. Kept for backward compatibility. */
-@Deprecated("Use FPAIAnalytics instead", ReplaceWith("FPAIAnalytics"))
-typealias GalleryAnalytics = FPAIAnalytics
-
-const val BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE = "live_metrics_toggle"
-
 /** Strongly typed action values for [FPAIEvent.BUTTON_CLICKED] telemetry. */
 enum class ButtonClickAction(val id: String) {
   TURN_ON("turn_on"),
@@ -180,3 +164,17 @@ enum class InferenceMetricsParam(val key: String) {
   AVG_MEMORY_MB("avg_memory_mb"),
   LIVE_METRICS_ENABLED("live_metrics_enabled"),
 }
+
+const val BUTTON_CLICK_EVENT_LIVE_METRICS_TOGGLE = "live_metrics_toggle"
+
+/** @Deprecated Use [ButtonClickAction] instead. Kept for backward compatibility. */
+@Deprecated("Use ButtonClickAction instead", ReplaceWith("ButtonClickAction"))
+typealias ButtonClickActionDeprecated = ButtonClickAction
+
+/** @Deprecated Use [InferenceMetricsParam] instead. Kept for backward compatibility. */
+@Deprecated("Use InferenceMetricsParam instead", ReplaceWith("InferenceMetricsParam"))
+typealias InferenceMetricsParamDeprecated = InferenceMetricsParam
+
+/** @Deprecated Use [FPAIAnalytics] instead. Kept for backward compatibility. */
+@Deprecated("Use FPAIAnalytics instead", ReplaceWith("FPAIAnalytics"))
+typealias GalleryAnalytics = FPAIAnalytics

@@ -71,7 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.fenilpansuriya.fpai.GalleryTopAppBar
+import com.fenilpansuriya.fpai.ui.common.FPAITopAppBar
 import com.fenilpansuriya.fpai.R
 import com.fenilpansuriya.fpai.data.AppBarAction
 import com.fenilpansuriya.fpai.data.AppBarActionType
@@ -142,7 +142,7 @@ fun HfExploreContent(
   Scaffold(
     modifier = modifier.fillMaxSize(),
     topBar = {
-      GalleryTopAppBar(
+      FPAITopAppBar(
         title = stringResource(R.string.hf_explore_title),
         leftAction =
           AppBarAction(actionType = AppBarActionType.NAVIGATE_UP, actionFn = onNavigateUp),

@@ -643,7 +643,7 @@ fun GalleryNavHost(
           downloadStatuses = modelManagerUiState.modelDownloadStatus,
           supplementaryModels = modelManagerUiState.supplementaryModels,
         )
-      FPAIAnalyticsLogger.logGalleryAnalyticsEvent(
+      FPAIAnalyticsLogger.logFPAIAnalyticsEvent(
         FPAIDeepLinkAnalytics.fromResolution(
           uri = data,
           target = target,

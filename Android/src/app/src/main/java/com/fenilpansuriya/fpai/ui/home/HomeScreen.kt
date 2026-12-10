@@ -113,7 +113,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.fenilpansuriya.fpai.GalleryTopAppBar
+import com.fenilpansuriya.fpai.ui.common.FPAITopAppBar
 import com.fenilpansuriya.fpai.R
 import com.fenilpansuriya.fpai.data.AppBarAction
 import com.fenilpansuriya.fpai.data.AppBarActionType
@@ -351,7 +351,7 @@ fun HomeScreen(
                   translationY = ((-16).dp * (1 - progress)).toPx()
                 }
             ) {
-              GalleryTopAppBar(
+              FPAITopAppBar(
                 title = stringResource(HomeScreenDestination.titleRes),
                 leftAction =
                   AppBarAction(
