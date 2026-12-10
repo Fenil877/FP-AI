@@ -83,6 +83,7 @@ class MainActivity : ComponentActivity(), VirtualDevicePermissionsHost {
     // We intentionally pass null to discard the saved instance state bundle.
     // This prevents Jetpack Compose from automatically restoring the previous screen
     // and forces the app to start cleanly on the Home Screen after an OS kill.
+    val splashScreen = installSplashScreen()
     super.onCreate(null)
 
     // Debug: Dump all intent extras to see what FCM unloads
@@ -140,9 +141,6 @@ class MainActivity : ComponentActivity(), VirtualDevicePermissionsHost {
     }
 
     modelManagerViewModel.loadModelAllowlist()
-
-    // Show splash screen.
-    val splashScreen = installSplashScreen()
 
     // Set the content when the system-provided splash screen is not shown.
     //
