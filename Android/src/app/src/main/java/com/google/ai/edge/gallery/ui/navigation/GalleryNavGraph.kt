@@ -307,7 +307,7 @@ fun GalleryNavHost(
             },
             onLaunch = { model ->
               modelManagerViewModel.selectModel(model)
-              navController.navigate("$ROUTE_MODEL/${it.id}/${model.name}")
+              navController.navigate(modelRoute(it.id, model.name))
             },
             expandTarget = modelSelectionTargetToExpand,
             onExpandTargetHandled = { modelSelectionTargetToExpand = null },
@@ -319,14 +319,14 @@ fun GalleryNavHost(
             enableAnimation = enableModelListAnimation,
             onModelClicked = { model ->
               modelManagerViewModel.selectModel(model)
-              navController.navigate("$ROUTE_MODEL/${it.id}/${model.name}")
+              navController.navigate(modelRoute(it.id, model.name))
             },
             onBenchmarkClicked = { model ->
               firebaseAnalytics?.logEvent(
                 GalleryEvent.CAPABILITY_SELECT.id,
                 Bundle().apply { putString("capability_name", "benchmark_${model.name}") },
               )
-              navController.navigate("$ROUTE_BENCHMARK/${model.name}")
+              navController.navigate("$ROUTE_BENCHMARK/${Uri.encode(model.name)}")
             },
             navigateUp = {
               enableHomeScreenAnimation = false
@@ -588,7 +588,7 @@ fun GalleryNavHost(
           navController.navigateUp()
         },
         onModelSelected = { task, model ->
-          navController.navigate("$ROUTE_MODEL/${task.id}/${model.name}")
+          navController.navigate(modelRoute(task.id, model.name))
         },
         onOpenTask = { taskId, modelName, query ->
           navController.navigate(modelRoute(taskId, modelName, query))
@@ -598,7 +598,7 @@ fun GalleryNavHost(
             GalleryEvent.CAPABILITY_SELECT.id,
             Bundle().apply { putString("capability_name", "benchmark_${model.name}") },
           )
-          navController.navigate("$ROUTE_BENCHMARK/${model.name}")
+          navController.navigate("$ROUTE_BENCHMARK/${Uri.encode(model.name)}")
         },
       )
     }
