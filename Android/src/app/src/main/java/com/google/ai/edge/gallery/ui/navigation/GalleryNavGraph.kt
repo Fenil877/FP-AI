@@ -188,7 +188,7 @@ fun GalleryNavHost(
   var startupHandled by rememberSaveable { mutableStateOf(false) }
   val startupActivity = LocalActivity.current
   LaunchedEffect(modelManagerUiState.tasks) {
-    if (!startupHandled && modelManagerUiState.tasks.isNotEmpty()) {
+    if (!startupHandled && modelManagerUiState.tasks.any { it.id == "llm_chat" }) {
       startupHandled = true
       if (startupActivity?.intent?.data == null &&
         navController.currentDestination?.route == ROUTE_HOMESCREEN) {
