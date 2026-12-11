@@ -52,6 +52,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -175,7 +176,7 @@ fun GalleryNavHost(
   tosViewModel: TosViewModel = hiltViewModel(),
 ) {
   val lifecycleOwner = LocalLifecycleOwner.current
-  var pickedTask by remember { mutableStateOf<Task?>(null) }
+  var pickedTaskId by rememberSaveable { mutableStateOf<String?>(null) }
   var enableHomeScreenAnimation by remember { mutableStateOf(true) }
   var enableModelListAnimation by remember { mutableStateOf(true) }
   // The section the model selection screen expands when a task sends the user back to it.
@@ -183,7 +184,7 @@ fun GalleryNavHost(
   val modelManagerUiState by modelManagerViewModel.uiState.collectAsState()
 
   // FP AI: open the chat task once models are available, preserving explicit deep links.
-  var startupHandled by remember { mutableStateOf(false) }
+  var startupHandled by rememberSaveable { mutableStateOf(false) }
   val startupActivity = LocalActivity.current
   LaunchedEffect(modelManagerUiState.tasks) {
     if (!startupHandled && modelManagerUiState.tasks.isNotEmpty()) {
@@ -192,7 +193,7 @@ fun GalleryNavHost(
         navController.currentDestination?.route == ROUTE_HOMESCREEN) {
         val chatTask = modelManagerUiState.tasks.firstOrNull { it.id == "llm_chat" }
         if (chatTask != null) {
-          pickedTask = chatTask
+          pickedTaskId = chatTask.id
           val readyModel = chatTask.models.firstOrNull {
             modelManagerUiState.modelDownloadStatus[it.name]?.status == ModelDownloadStatusType.SUCCEEDED
           }
@@ -246,7 +247,7 @@ fun GalleryNavHost(
         tosViewModel = tosViewModel,
         enableAnimation = enableHomeScreenAnimation,
         navigateToTaskScreen = { task ->
-          pickedTask = task
+          pickedTaskId = task.id
           enableModelListAnimation = true
           navController.navigate(ROUTE_MODEL_LIST)
           firebaseAnalytics?.logEvent(
@@ -278,7 +279,7 @@ fun GalleryNavHost(
         }
       },
     ) {
-      pickedTask?.let {
+      modelManagerUiState.tasks.firstOrNull { it.id == pickedTaskId }?.let {
         val rawSelectionConfig =
           modelManagerViewModel.getCustomTaskByTaskId(it.id)?.modelSelectionConfig
         val selectionConfig = rawSelectionConfig?.let { config ->
@@ -380,7 +381,7 @@ fun GalleryNavHost(
         if (needsModelSelection && customTask != null) {
           LaunchedEffect(backStackEntry) {
             Log.d(TAG, "Incomplete model selection for '${customTask.task.id}'. Opening selection.")
-            pickedTask = customTask.task
+            pickedTaskId = customTask.task.id
             enableModelListAnimation = true
             navController.navigate(ROUTE_MODEL_LIST) {
               popUpTo(backStackEntry.destination.id) { inclusive = true }
@@ -470,7 +471,7 @@ fun GalleryNavHost(
                       navigateToModelSelection = { target ->
                         if (customTask.modelSelectionConfig != null) {
                           Log.d(TAG, "Opening the model selection of '${customTask.task.id}'")
-                          pickedTask = customTask.task
+                          pickedTaskId = customTask.task.id
                           modelSelectionTargetToExpand = target
                           enableModelListAnimation = false
                           // Return to the selection screen the task was launched from, keeping
