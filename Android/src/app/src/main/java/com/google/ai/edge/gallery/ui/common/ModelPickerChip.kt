@@ -80,7 +80,7 @@ fun ModelPickerChip(
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
   val density = LocalDensity.current
   val windowInfo = LocalWindowInfo.current
-  val screenWidthDp = remember { with(density) { windowInfo.containerSize.width.toDp() } }
+  val screenWidthDp = with(density) { windowInfo.containerSize.width.toDp() }
 
   val initStatus by initialModel.initStatusFlow.collectAsState()
 
@@ -130,7 +130,7 @@ fun ModelPickerChip(
           style = MaterialTheme.typography.labelLarge,
           modifier =
             Modifier.padding(start = 4.dp)
-              .widthIn(0.dp, screenWidthDp - 250.dp)
+              .widthIn(0.dp, (screenWidthDp - 250.dp).coerceAtLeast(0.dp))
               .clearAndSetSemantics {},
           maxLines = 1,
           overflow = TextOverflow.MiddleEllipsis,
