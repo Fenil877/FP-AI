@@ -200,7 +200,13 @@ fun GalleryNavHost(
           }
           if (readyModel != null) {
             modelManagerViewModel.selectModel(readyModel)
-            navController.navigate(modelRoute(chatTask.id, readyModel.name))
+            // Keep model selection reachable from the chat back button.
+            navController.navigate(ROUTE_MODEL_LIST) {
+              launchSingleTop = true
+            }
+            navController.navigate(modelRoute(chatTask.id, readyModel.name)) {
+              launchSingleTop = true
+            }
           } else {
             navController.navigate(ROUTE_MODEL_LIST)
           }
