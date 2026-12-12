@@ -392,6 +392,7 @@ fun GalleryNavHost(
             enableModelListAnimation = true
             navController.navigate(ROUTE_MODEL_LIST) {
               popUpTo(backStackEntry.destination.id) { inclusive = true }
+              launchSingleTop = true
             }
           }
         } else {
