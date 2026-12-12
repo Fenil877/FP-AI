@@ -783,7 +783,15 @@ private fun CustomTaskScreen(
   val handleNavigateUp = {
     if (!navigatingUp) {
       navigatingUp = true
-      onNavigateUp()
+      try {
+        onNavigateUp()
+      } finally {
+        // A custom callback may consume Back without leaving this screen.
+        scope.launch {
+          kotlinx.coroutines.delay(EXIT_ANIMATION_DURATION_MS.toLong())
+          navigatingUp = false
+        }
+      }
     }
   }
 
