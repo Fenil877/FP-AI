@@ -314,7 +314,9 @@ fun GalleryNavHost(
             },
             onLaunch = { model ->
               modelManagerViewModel.selectModel(model)
-              navController.navigate(modelRoute(it.id, model.name))
+              navController.navigate(modelRoute(it.id, model.name)) {
+                launchSingleTop = true
+              }
             },
             expandTarget = modelSelectionTargetToExpand,
             onExpandTargetHandled = { modelSelectionTargetToExpand = null },
@@ -326,7 +328,9 @@ fun GalleryNavHost(
             enableAnimation = enableModelListAnimation,
             onModelClicked = { model ->
               modelManagerViewModel.selectModel(model)
-              navController.navigate(modelRoute(it.id, model.name))
+              navController.navigate(modelRoute(it.id, model.name)) {
+                launchSingleTop = true
+              }
             },
             onBenchmarkClicked = { model ->
               firebaseAnalytics?.logEvent(
