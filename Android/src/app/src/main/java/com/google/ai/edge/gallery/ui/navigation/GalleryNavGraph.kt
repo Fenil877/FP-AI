@@ -780,8 +780,10 @@ private fun CustomTaskScreen(
   var appBarHeight by remember { mutableIntStateOf(0) }
 
   val handleNavigateUp = {
-    navigatingUp = true
-    onNavigateUp()
+    if (!navigatingUp) {
+      navigatingUp = true
+      onNavigateUp()
+    }
   }
 
   // Handle system's edge swipe.
